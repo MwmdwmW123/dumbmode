@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dumb Mode</string>
+    <string name="blocker_label">Dumb Mode blocker</string>
+    <string name="blocker_description">Sends you back to the home screen when an app you have not allowed opens while the phone is in dumb mode. It looks at which app is on screen. In a web browser it also reads the address bar, to check for websites you have blocked. It reads nothing else and sends nothing anywhere.</string>
+</resources>

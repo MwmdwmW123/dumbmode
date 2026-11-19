@@ -1,0 +1,159 @@
+package app.dumbmode
+
+/**
+ * The rules for getting from dumb mode into smart mode. Pure Kotlin with no
+ * Android imports, so it can be unit-tested on a PC.
+ */
+object Rules {
+
+    /** After the wait finishes, how long you have to use it before it lapses. */
+    const val CLAIM_WINDOW_MS = 10 * 60_000L
+
+    const val DEFAULT_PHRASE =
+        "I am opening my smart phone on purpose and not out of habit. " +
+            "I know what I am here to do and I will stop when it is done."
+
+    const val MIN_PHRASE_LENGTH = 20
+
+    fun isSmart(setupDone: Boolean, smartUntil: Long, now: Long): Boolean =
+        !setupDone || now < smartUntil
+
+    // ---- Set hours -------------------------------------------------------
+
+    /** Is [minuteOfDay] inside the daily window? Handles windows that cross midnight. */
+    fun inWindow(minuteOfDay: Int, start: Int, end: Int): Boolean = when {
+        start == end -> true
+        start < end -> minuteOfDay in start until end
+        else -> minuteOfDay >= start || minuteOfDay < end
+    }
+
+    fun minutesUntilWindow(minuteOfDay: Int, start: Int): Int =
+        ((start - minuteOfDay) % 1440 + 1440) % 1440
+
+    // ---- Wait ------------------------------------------------------------
+
+    sealed class Wait {
+        object NotStarted : Wait()
+        data class Running(val remainingMs: Long) : Wait()
+        data class Ready(val expiresInMs: Long) : Wait()
+        object Expired : Wait()
+    }
+
+    fun waitState(startedAt: Long, now: Long, waitMinutes: Int): Wait {
+        if (startedAt <= 0L || startedAt > now) return Wait.NotStarted
+        val readyAt = startedAt + waitMinutes * 60_000L
+        val expiresAt = readyAt + CLAIM_WINDOW_MS
+        return when {
+            now < readyAt -> Wait.Running(readyAt - now)
+            now < expiresAt -> Wait.Ready(expiresAt - now)
+            else -> Wait.Expired
+        }
+    }
+
+    // ---- Phrase ----------------------------------------------------------
+
+    fun phraseMatches(typed: String, phrase: String): Boolean =
+        typed.trim() == phrase.trim()
+
+    /** True while what has been typed so far is a correct start of the phrase. */
+    fun phraseOnTrack(typed: String, phrase: String): Boolean =
+        phrase.trim().startsWith(typed.trimStart())
+
+    // ---- Daily limit -----------------------------------------------------
+
+    fun underLimit(usedToday: Int, dailyLimit: Int): Boolean = usedToday < dailyLimit
+
+    // ---- Earned time ------------------------------------------------------
+
+    /** Minutes of smart mode earned by one finished task. */
+    const val REWARD_MINUTES = 5
+
+    /** Anki cards answered Good or Easy for one reward. */
+    const val ANKI_CARDS_PER_REWARD = 15
+
+    const val DEFAULT_DAILY_CAP_MINUTES = 60
+
+    /** How many of [minutes] can still be added without going over the daily cap. */
+    fun grantable(minutes: Int, earnedToday: Int, cap: Int): Int =
+        minOf(minutes, (cap - earnedToday).coerceAtLeast(0)).coerceAtLeast(0)
+
+    /** Reads AnkiDroid's "Studied 23 cards in 5 minutes today" line. */
+    fun studiedToday(text: String): Int? =
+        Regex("""Studied\s+(\d+)\s+card""", RegexOption.IGNORE_CASE).find(text)?.groupValues?.get(1)?.toIntOrNull()
+
+    /**
+     * New reviews since AnkiDroid's count was last seen. AnkiDroid starts a
+     * new day at 4 am by default, so a smaller number means its count reset.
+     */
+    fun ankiDelta(lastSeen: Int, now: Int): Int = when {
+        lastSeen < 0 -> now
+        now >= lastSeen -> now - lastSeen
+        else -> now
+    }
+
+    // ---- Reading ----------------------------------------------------------
+
+    /** Active reading time needed before the questions open. */
+    const val ARTICLE_READ_MS = 7 * 60_000L
+
+    /** Reading time stops counting after this long with no touch. */
+    const val IDLE_CUTOFF_MS = 60_000L
+
+    fun isActive(lastTouchAt: Long, now: Long): Boolean =
+        lastTouchAt > 0 && now - lastTouchAt in 0 until IDLE_CUTOFF_MS
+
+    /** The first web address in some shared text. */
+    fun firstUrl(text: String): String? =
+        Regex("""https?://[^\s"'<>]+""").find(text)?.value?.trimEnd('.', ',', ')', ';')
+
+    /** Two out of three right (or the same share of any other number) passes. */
+    fun passed(ok: Int, total: Int): Boolean = total > 0 && ok * 3 >= total * 2
+
+    // ---- Blocked websites -------------------------------------------------
+
+    /** Includes each site's short-link address. Sub-sites such as m.facebook.com are covered too. */
+    val DEFAULT_BLOCKED_SITES = setOf(
+        "reddit.com", "redd.it",
+        "instagram.com", "instagr.am",
+        "facebook.com", "fb.com", "fb.me",
+    )
+
+    /** "https://www.Reddit.com/r/x?y" -> "reddit.com" */
+    fun hostOf(address: String): String {
+        val s = address.trim().lowercase()
+        return s.substringAfter("://", s)
+            .substringBefore('/')
+            .substringBefore('?')
+            .substringBefore('#')
+            .substringBefore(':')
+            .removePrefix("www.")
+    }
+
+    /** Is the address showing in a browser's address bar on a blocked site (or a sub-site of one)? */
+    fun siteBlocked(address: String, sites: Set<String>): Boolean {
+        val host = hostOf(address)
+        if (host.isEmpty() || ' ' in host) return false
+        return sites.any {
+            val site = hostOf(it)
+            site.isNotEmpty() && (host == site || host.endsWith(".$site"))
+        }
+    }
+
+    // ---- Formatting ------------------------------------------------------
+
+    /** 754000 -> "12:34" */
+    fun clock(ms: Long): String {
+        val total = (ms.coerceAtLeast(0) + 999) / 1000
+        return "%d:%02d".format(total / 60, total % 60)
+    }
+
+    /** 1140 -> "19:00" */
+    fun hm(minuteOfDay: Int): String = "%02d:%02d".format(minuteOfDay / 60, minuteOfDay % 60)
+
+    /** 192 -> "3 h 12 min" */
+    fun span(minutes: Int): String = when {
+        minutes < 60 -> "$minutes min"
+        minutes % 60 == 0 -> "${minutes / 60} h"
+        else -> "${minutes / 60} h ${minutes % 60} min"
+    }
+}
