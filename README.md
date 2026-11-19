@@ -59,3 +59,5 @@ The code is in `app/src/main/java/app/dumbmode/`:
 | `Apps.kt` | Which apps are suggested and which system parts are never blocked |
 
 Rebuild with `powershell -ExecutionPolicy Bypass -File build.ps1`, then run `install.ps1` again.
+
+`scout/` holds the weekly PhD scout feed (feed.json, schema v1) and digests, read by the app's PhD scouting screen.
