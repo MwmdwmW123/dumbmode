@@ -2,10 +2,8 @@ package app.dumbmode
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.widget.LinearLayout
-import android.widget.Toast
 import java.time.LocalDate
 
 /** PhD scouting: the weekly digest of funded PhD positions. Opens in both modes. */
@@ -68,14 +66,13 @@ class ScoutActivity : Activity() {
                         text("${d.date} (${ScoutRules.whenText(d.date, today)}) · ${d.name}", 15f, if (soon) Palette.WARN else Palette.FG),
                         top = 8,
                     )
-                    if (d.url.isNotBlank()) page.add(link("Open page") { open(d.url) })
+                    if (d.url.isNotBlank()) page.add(link("Open page") { open(d.url, d.name) })
                 }
             }
         }
 
         page.addDivider(28)
         if (prefs.githubToken.isNotBlank()) page.add(pill("Check now") { refresh() }, top = 20)
-        page.add(text("Links open in your browser, which may need smart mode.", 13f, Palette.DIM), top = 12)
         page.add(pill("Back") { finish() }, top = 12)
         setScreen(page)
     }
@@ -108,15 +105,16 @@ class ScoutActivity : Activity() {
             val note = if (i.eligibilityNote.isNotBlank()) "$label: ${i.eligibilityNote}" else label
             page.add(text(note, 14f, color), top = 4)
             if (i.fit.isNotBlank()) page.add(text(i.fit, 15f), top = 6)
-            if (i.url.isNotBlank()) page.add(link("Open advert", color = Palette.ACCENT) { open(i.url) })
+            if (i.url.isNotBlank()) page.add(link("Open advert", color = Palette.ACCENT) { open(i.url, i.title) })
         }
     }
 
-    private fun open(url: String) {
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        } catch (e: Exception) {
-            Toast.makeText(this, "No browser could open the link", Toast.LENGTH_SHORT).show()
-        }
+    /** Adverts open inside Dumb Mode, so they work in dumb mode too. */
+    private fun open(url: String, title: String = "") {
+        startActivity(
+            Intent(this, PageActivity::class.java)
+                .putExtra(PageActivity.EXTRA_URL, url)
+                .putExtra(PageActivity.EXTRA_TITLE, title)
+        )
     }
 }
