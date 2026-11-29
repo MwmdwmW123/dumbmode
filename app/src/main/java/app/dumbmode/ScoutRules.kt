@@ -56,30 +56,31 @@ object ScoutRules {
         }
     }
 
+    /** Interested adverts that are still open, soonest deadline first (undated last). */
+    fun interestedDeadlines(items: List<ScoutItem>, interested: Set<String>, today: LocalDate): List<ScoutItem> =
+        items.filter { it.id in interested && (daysUntil(it.deadline, today) ?: 0) >= 0 }
+            .sortedBy { daysUntil(it.deadline, today) ?: Long.MAX_VALUE }
+
     /**
      * What to notify about: strong new matches the scout flagged as pressing, and
-     * anything whose deadline is within [DUE_SOON_DAYS]. Keys in [already] were sent before.
+     * Interested adverts whose deadline is within [DUE_SOON_DAYS]. Hidden adverts never
+     * alert. Keys in [already] were sent before.
      */
     fun alerts(
         items: List<ScoutItem>,
-        deadlines: List<ScoutDeadline>,
         today: LocalDate,
         already: Set<String>,
+        interested: Set<String> = emptySet(),
+        hidden: Set<String> = emptySet(),
     ): List<ScoutAlert> {
         val out = mutableListOf<ScoutAlert>()
         for (i in items) {
+            if (i.id in hidden) continue
             if (i.pressing && "new:${i.id}" !in already) {
                 out += ScoutAlert("new:${i.id}", "Strong PhD match", "${i.title} · ${i.institution}")
             }
-            if (dueSoon(i.deadline, today) && "due:${i.id}" !in already) {
+            if (i.id in interested && dueSoon(i.deadline, today) && "due:${i.id}" !in already) {
                 out += ScoutAlert("due:${i.id}", "PhD deadline ${whenText(i.deadline, today)}", "${i.title} · ${i.institution}")
-            }
-        }
-        val itemDates = items.filter { dueSoon(it.deadline, today) }.map { it.deadline.take(10) }.toSet()
-        for (d in deadlines) {
-            val key = "due:${d.date}:${d.name}"
-            if (dueSoon(d.date, today) && key !in already && d.date.take(10) !in itemDates) {
-                out += ScoutAlert(key, "PhD deadline ${whenText(d.date, today)}", d.name)
             }
         }
         return out

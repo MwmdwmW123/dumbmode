@@ -24,28 +24,29 @@ class ScoutRulesTest {
     @Test
     fun pressingMatchAlertsOnce() {
         val items = listOf(item("a", "2027-01-10", pressing = true))
-        val first = ScoutRules.alerts(items, emptyList(), today, emptySet())
+        val first = ScoutRules.alerts(items, today, emptySet())
         assertEquals(listOf("new:a"), first.map { it.key })
-        val again = ScoutRules.alerts(items, emptyList(), today, first.map { it.key }.toSet())
+        val again = ScoutRules.alerts(items, today, first.map { it.key }.toSet())
         assertTrue(again.isEmpty())
     }
 
     @Test
-    fun dueWithinAWeekOnly() {
-        val items = listOf(item("soon", "2026-12-05"), item("later", "2026-12-08"), item("gone", "2026-11-20"))
-        val keys = ScoutRules.alerts(items, emptyList(), today, emptySet()).map { it.key }
+    fun dueAlertsOnlyForInterestedWithinAWeek() {
+        val items = listOf(item("soon", "2026-12-05"), item("other", "2026-12-04"), item("later", "2026-12-08"), item("gone", "2026-11-20"))
+        val keys = ScoutRules.alerts(items, today, emptySet(), interested = setOf("soon", "later", "gone")).map { it.key }
         assertEquals(listOf("due:soon"), keys)
     }
 
     @Test
-    fun cohortDeadlineNotDoubledWithItem() {
-        val items = listOf(item("x", "2026-12-01"))
-        val deadlines = listOf(
-            ScoutDeadline("2026-12-01", "Same day as item", ""),
-            ScoutDeadline("2026-12-02", "E5 DTP", ""),
-            ScoutDeadline("2027-01-08", "ISTA", ""),
-        )
-        val keys = ScoutRules.alerts(items, deadlines, today, emptySet()).map { it.key }
-        assertEquals(listOf("due:x", "due:2026-12-02:E5 DTP"), keys)
+    fun hiddenNeverAlerts() {
+        val items = listOf(item("h", "2026-12-01", pressing = true))
+        assertTrue(ScoutRules.alerts(items, today, emptySet(), interested = setOf("h"), hidden = setOf("h")).isEmpty())
+    }
+
+    @Test
+    fun deadlinesListOnlyInterestedSoonestFirst() {
+        val items = listOf(item("b", "2027-01-08"), item("a", "2026-12-08"), item("x", "2026-12-01"), item("c", "rolling"), item("gone", "2026-11-01"))
+        val ids = ScoutRules.interestedDeadlines(items, setOf("a", "b", "c", "gone"), today).map { it.id }
+        assertEquals(listOf("a", "b", "c"), ids)
     }
 }

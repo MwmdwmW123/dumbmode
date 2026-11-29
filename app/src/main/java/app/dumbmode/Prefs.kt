@@ -224,6 +224,16 @@ class Prefs(ctx: Context) {
         get() = sp.getStringSet("scoutAlerted", emptySet())?.toSet() ?: emptySet()
         set(v) = put { putStringSet("scoutAlerted", v.toSet()) }
 
+    /** PhD adverts marked Interested, by item id. Only these appear under Deadlines. */
+    var scoutInterested: Set<String>
+        get() = sp.getStringSet("scoutInterested", emptySet())?.toSet() ?: emptySet()
+        set(v) = put { putStringSet("scoutInterested", v.toSet()) }
+
+    /** PhD adverts marked Not interested, by item id. Hidden, and never notified about. */
+    var scoutHidden: Set<String>
+        get() = sp.getStringSet("scoutHidden", emptySet())?.toSet() ?: emptySet()
+        set(v) = put { putStringSet("scoutHidden", v.toSet()) }
+
     // ---- Never, even in smart mode -----------------------------------------
 
     /** Apps that are sent home in both modes. */

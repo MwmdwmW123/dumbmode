@@ -108,7 +108,7 @@ object Scout {
     fun sync(ctx: Context) {
         val p = Prefs(ctx)
         val feed = fetch(p)
-        val alerts = ScoutRules.alerts(feed.items, feed.deadlines, LocalDate.now(), p.scoutAlerted)
+        val alerts = ScoutRules.alerts(feed.items, LocalDate.now(), p.scoutAlerted, p.scoutInterested, p.scoutHidden)
         alerts.forEachIndexed { n, a -> notify(ctx, n, a) }
         if (alerts.isNotEmpty()) p.scoutAlerted = p.scoutAlerted + alerts.map { it.key }
     }
