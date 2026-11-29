@@ -14,6 +14,14 @@
 param([string]$cmd = 'status', [string]$arg = '')
 $ErrorActionPreference = 'Stop'
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+if (-not (Test-Path $adb)) {
+    $found = Get-Command adb -ErrorAction SilentlyContinue
+    if ($found) { $adb = $found.Source }
+    else {
+        Write-Host "adb was not found at $adb or on PATH. Run this from a normal (not administrator) PowerShell as the user who installed Android Studio ($env:USERNAME here)."
+        exit 1
+    }
+}
 $rx = 'app.dumbmode/.PcReceiver'
 
 function Send($action, [string[]]$extra) {
