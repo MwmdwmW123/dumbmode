@@ -10,24 +10,52 @@ object Gemini {
     /** Google's name that always points at its current Flash model. */
     const val DEFAULT_MODEL = "gemini-flash-latest"
 
+    /** How much of the article is sent. Less text uses less of the free token allowance. */
+    const val MAX_ARTICLE_CHARS = 14_000
+
     private fun headers(p: Prefs) = mapOf("x-goog-api-key" to p.geminiKey)
 
     /**
-     * Ask for a JSON answer to [prompt]. If Google has retired the chosen
-     * model, switch to the current Flash model and try once more.
+     * Lighter models to fall back to when the chosen one is out of free quota.
+     * Each has its own free allowance, so one running out doesn't stop the questions.
      */
-    fun json(p: Prefs, prompt: String): JSONObject = try {
-        jsonOnce(p, prompt)
-    } catch (e: java.io.IOException) {
-        val msg = e.message.orEmpty()
-        val retired = msg.startsWith("HTTP 404") || msg.contains("no longer available")
-        if (!retired || p.geminiModel == DEFAULT_MODEL) throw e
-        android.util.Log.w("DumbModeGemini", "model ${p.geminiModel} unavailable, switching to $DEFAULT_MODEL")
-        p.geminiModel = DEFAULT_MODEL
-        jsonOnce(p, prompt)
+    val FALLBACK_MODELS = listOf("gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash")
+
+    /** True when Google refused because the free quota (per minute or per day) is used up. */
+    fun isQuota(e: Throwable): Boolean {
+        val m = e.message.orEmpty()
+        return m.startsWith("HTTP 429") || m.contains("RESOURCE_EXHAUSTED") || m.contains("quota", ignoreCase = true)
     }
 
-    private fun jsonOnce(p: Prefs, prompt: String): JSONObject {
+    private fun isRetired(e: Throwable): Boolean {
+        val m = e.message.orEmpty()
+        return m.startsWith("HTTP 404") || m.contains("no longer available")
+    }
+
+    /**
+     * Ask for a JSON answer to [prompt]. If the chosen model is out of quota or
+     * retired, try the lighter fallback models in turn, and remember the one that worked.
+     */
+    fun json(p: Prefs, prompt: String): JSONObject {
+        val order = (listOf(p.geminiModel) + FALLBACK_MODELS).distinct()
+        var last: Throwable? = null
+        for (model in order) {
+            try {
+                val out = jsonOnce(p, model, prompt)
+                if (model != p.geminiModel) {
+                    android.util.Log.w("DumbModeGemini", "used fallback model $model")
+                }
+                return out
+            } catch (e: java.io.IOException) {
+                if (!isQuota(e) && !isRetired(e)) throw e
+                android.util.Log.w("DumbModeGemini", "model $model unavailable: ${e.message?.take(80)}")
+                last = e
+            }
+        }
+        throw last ?: IllegalStateException("No Gemini model answered.")
+    }
+
+    private fun jsonOnce(p: Prefs, model: String, prompt: String): JSONObject {
         val body = JSONObject()
             .put(
                 "contents",
@@ -39,7 +67,7 @@ object Gemini {
                 "generationConfig",
                 JSONObject().put("responseMimeType", "application/json").put("temperature", 0.3),
             )
-        val resp = Net.post("$BASE/models/${p.geminiModel}:generateContent", body.toString(), headers(p))
+        val resp = Net.post("$BASE/models/$model:generateContent", body.toString(), headers(p))
         val text = JSONObject(resp)
             .getJSONArray("candidates").getJSONObject(0)
             .getJSONObject("content").getJSONArray("parts").getJSONObject(0)
@@ -70,7 +98,7 @@ object Gemini {
         Reply only with JSON in this form: {"questions":["...","...","..."]}
 
         ARTICLE:
-        ${text.take(24_000)}
+        ${text.take(MAX_ARTICLE_CHARS)}
     """.trimIndent()
 
     fun gradePrompt(text: String, questions: List<String>, answers: List<String>): String {
@@ -87,7 +115,7 @@ object Gemini {
             with one entry per question, in order.
 
             ARTICLE:
-            ${text.take(24_000)}
+            ${text.take(MAX_ARTICLE_CHARS)}
 
             $qa
         """.trimIndent()

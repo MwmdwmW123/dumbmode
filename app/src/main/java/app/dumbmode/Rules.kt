@@ -78,8 +78,34 @@ object Rules {
         minOf(minutes, (cap - earnedToday).coerceAtLeast(0)).coerceAtLeast(0)
 
     /** Reads AnkiDroid's "Studied 23 cards in 5 minutes today" line. */
-    fun studiedToday(text: String): Int? =
-        Regex("""Studied\s+(\d+)\s+card""", RegexOption.IGNORE_CASE).find(text)?.groupValues?.get(1)?.toIntOrNull()
+    fun studiedToday(text: String): Int? {
+        // AnkiDroid can put non-breaking or thin spaces between the words.
+        val t = text.replace('\u00A0', ' ').replace('\u202F', ' ').replace('\u2009', ' ')
+        val m = Regex("""Studied\s+(\d+)\s+cards?""", RegexOption.IGNORE_CASE).find(t)
+            ?: Regex("""(\d+)\s+cards?\s+studied""", RegexOption.IGNORE_CASE).find(t)
+        return m?.groupValues?.get(1)?.toIntOrNull()
+    }
+
+    /** Used when Gemini is out of free quota, so the questions still load. */
+    val STANDARD_QUESTIONS = listOf(
+        "What question or problem is this article about, and why does it matter?",
+        "How did the authors study it? Describe the main approach or data.",
+        "What did they find, and what does it mean?",
+    )
+
+    /**
+     * Marks an answer without Gemini: long enough and clearly about this article
+     * (it uses at least 3 of the article's own longer words).
+     */
+    fun offlineOk(answer: String, articleText: String): Boolean {
+        val words = Regex("""[A-Za-z][A-Za-z-]+""").findAll(answer.lowercase()).map { it.value }.toList()
+        if (words.size < 15) return false
+        val article = Regex("""[A-Za-z][A-Za-z-]{5,}""").findAll(articleText.lowercase()).map { it.value }.toSet()
+        return words.filter { it.length >= 6 }.toSet().count { it in article } >= 3
+    }
+
+    /** AnkiDroid's own day, which starts at 4 am, as yyyy-MM-dd. */
+    fun ankiDay(now: java.time.LocalDateTime): String = now.minusHours(4).toLocalDate().toString()
 
     /**
      * New reviews since AnkiDroid's count was last seen. AnkiDroid starts a

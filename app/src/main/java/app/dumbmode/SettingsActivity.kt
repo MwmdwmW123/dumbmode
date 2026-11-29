@@ -193,6 +193,25 @@ class SettingsActivity : Activity() {
         if (key.isNotBlank()) {
             page.add(pill("Test the key") { testKey() }, top = 10)
         }
+
+        page.addDivider()
+        page.add(heading("PhD scouting"), top = 18)
+        val gh = prefs.githubToken
+        page.add(
+            text(if (gh.isBlank()) "GitHub token: not set" else "GitHub token: set, ending ${gh.takeLast(4)}", 15f, if (gh.isBlank()) Palette.WARN else Palette.DIM),
+            top = 10,
+        )
+        page.add(
+            text("A fine-grained token with read-only Contents access to ${Scout.REPO}. It stays on this phone and is only sent to GitHub.", 13f, Palette.DIM),
+            top = 2,
+        )
+        page.add(link(if (gh.isBlank()) "Add the token" else "Change the token", color = Palette.FG) {
+            editText("GitHub token", "github_pat_…", "", true) {
+                prefs.githubToken = it
+                Scout.schedule(this)
+                render()
+            }
+        })
     }
 
     private fun testKey() {

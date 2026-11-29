@@ -123,6 +123,11 @@ class Prefs(ctx: Context) {
         get() = int("ankiLastSeen", -1)
         set(v) = put { putInt("ankiLastSeen", v) }
 
+    /** AnkiDroid's day (starting 4 am) that [ankiLastSeen] belongs to. */
+    var ankiLastSeenDay: String
+        get() = sp.getString("ankiLastSeenDay", "") ?: ""
+        set(v) = put { putString("ankiLastSeenDay", v) }
+
     /** Anki cards reviewed today, as counted by Dumb Mode. */
     var ankiToday: Int
         get() = if (sp.getString("ankiDay", "") == bankDay) int("ankiToday", 0) else 0
@@ -185,6 +190,10 @@ class Prefs(ctx: Context) {
     fun progress(id: String): Long = long("p_$id", 0L)
     fun setProgress(id: String, ms: Long) = put { putLong("p_$id", ms) }
 
+    /** Questions already written for an article (JSON array), so a retry costs no Gemini call. */
+    fun quiz(id: String): String = sp.getString("q_$id", "") ?: ""
+    fun setQuiz(id: String, json: String) = put { putString("q_$id", json) }
+
     /** How far down the page you got, so the article reopens where you left it. */
     fun scroll(id: String): Int = int("s_$id", 0)
     fun setScroll(id: String, y: Int) = put { putInt("s_$id", y) }
@@ -193,6 +202,27 @@ class Prefs(ctx: Context) {
     var currentArticle: String
         get() = sp.getString("currentArticle", "") ?: ""
         set(v) = put { putString("currentArticle", v) }
+
+    // ---- PhD scouting ------------------------------------------------------
+
+    /** Read-only GitHub token for the private repo holding scout/feed.json. Stays on this phone. */
+    var githubToken: String
+        get() = sp.getString("githubToken", "") ?: ""
+        set(v) = put { putString("githubToken", v.trim()) }
+
+    /** The last PhD feed fetched, as JSON. */
+    var scoutFeedJson: String
+        get() = sp.getString("scoutFeedJson", "") ?: ""
+        set(v) = put { putString("scoutFeedJson", v) }
+
+    var scoutFetchedAt: Long
+        get() = long("scoutFetchedAt", 0L)
+        set(v) = put { putLong("scoutFetchedAt", v) }
+
+    /** Notifications already sent, so each match or deadline alerts once. */
+    var scoutAlerted: Set<String>
+        get() = sp.getStringSet("scoutAlerted", emptySet())?.toSet() ?: emptySet()
+        set(v) = put { putStringSet("scoutAlerted", v.toSet()) }
 
     // ---- Never, even in smart mode -----------------------------------------
 

@@ -87,6 +87,22 @@ class LearnActivity : Activity() {
         }, top = 10)
 
         page.addDivider()
+        page.add(heading("PhD scouting"), top = 18)
+        val feed = Scout.cached(prefs)
+        page.add(
+            text(
+                if (feed == null) "Funded PhD positions that fit your research, updated every Thursday."
+                else "Week of ${feed.week}: ${feed.items.size} positions. ${feed.summary}",
+                15f,
+                Palette.DIM,
+            ),
+            top = 6,
+        )
+        page.add(pill("Open PhD scouting", Palette.ACCENT) {
+            startActivity(Intent(this, ScoutActivity::class.java))
+        }, top = 12)
+
+        page.addDivider()
         page.add(heading("Coming next"), top = 18)
         page.add(text("Spanish reading with questions.", 15f, Palette.DIM), top = 6)
 
