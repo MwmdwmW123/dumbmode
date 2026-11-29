@@ -80,7 +80,9 @@ object Rules {
     /** Reads AnkiDroid's "Studied 23 cards in 5 minutes today" line. */
     fun studiedToday(text: String): Int? {
         // AnkiDroid can put non-breaking or thin spaces between the words.
-        val t = text.replace('\u00A0', ' ').replace('\u202F', ' ').replace('\u2009', ' ')
+        // AnkiDroid 2.25 also wraps each number in invisible direction marks (U+2068 … U+2069).
+        val t = text.replace(Regex("[\u200E\u200F\u202A-\u202E\u2066-\u2069]"), "")
+            .replace('\u00A0', ' ').replace('\u202F', ' ').replace('\u2009', ' ')
         val m = Regex("""Studied\s+(\d+)\s+cards?""", RegexOption.IGNORE_CASE).find(t)
             ?: Regex("""(\d+)\s+cards?\s+studied""", RegexOption.IGNORE_CASE).find(t)
         return m?.groupValues?.get(1)?.toIntOrNull()

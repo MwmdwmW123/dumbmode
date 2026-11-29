@@ -110,6 +110,9 @@ class RulesTest {
         assertEquals(null, Rules.studiedToday("Default deck"))
         assertEquals(15, Rules.studiedToday("Studied\u00A015\u00A0cards in 3\u00A0minutes today"))
         assertEquals(15, Rules.studiedToday("15 cards studied in 3 minutes today"))
+        // Exactly what AnkiDroid 2.25.3 shows, with its invisible direction marks.
+        assertEquals(0, Rules.studiedToday("Studied \u20680\u2069 cards \u2068in \u20680\u2069 seconds\u2069 today (0s/card)"))
+        assertEquals(15, Rules.studiedToday("Studied \u206815\u2069 cards \u2068in \u20683\u2069 minutes\u2069 today (12s/card)"))
     }
 
     @Test
