@@ -288,7 +288,7 @@ object Articles {
     }
 
     /**
-     * The latest open-access papers by any of [authors] ("Surname I" form, as
+     * The latest open-access papers by any of [authors] ("Surname Firstname" form, as
      * from [Rules.piAuthors]), newest first. Run off the main thread.
      */
     fun byAuthors(authors: List<String>, count: Int = 5): List<Article> {

@@ -158,9 +158,9 @@ class ScoutActivity : Activity() {
         if (!open) return
         val r = papers[i.id]
         when {
-            r == null -> page.add(text("Finding papers by ${authors.joinToString(", ")}…", 14f, Palette.DIM), top = 4)
+            r == null -> page.add(text("Finding papers by ${i.pi}…", 14f, Palette.DIM), top = 4)
             r.isFailure -> page.add(text(Net.friendly(r.exceptionOrNull()!!), 14f, Palette.WARN), top = 4)
-            r.getOrThrow().isEmpty() -> page.add(text("No open-access papers found for ${authors.joinToString(", ")}.", 14f, Palette.DIM), top = 4)
+            r.getOrThrow().isEmpty() -> page.add(text("No open-access papers found for ${i.pi}.", 14f, Palette.DIM), top = 4)
             else -> for (a in r.getOrThrow()) {
                 val done = a.id in prefs.done
                 page.add(text(a.title, 15f, if (done) Palette.DIM else Palette.FG), top = 10)

@@ -108,7 +108,7 @@ object Rules {
 
     /**
      * The supervisors named in an advert's PI line, as Europe PMC author names
-     * ("Nathalie Feiner & Julien Dutheil" -> ["Feiner N", "Dutheil J"]). At most 3.
+     * ("Nathalie Feiner & Julien Dutheil" -> ["Feiner Nathalie", "Dutheil Julien"]; full first names avoid mixing up people who share initials). At most 3.
      * Lines with no person in them, such as "Programme (rotations)", give nothing.
      */
     fun piAuthors(pi: String): List<String> {
@@ -122,7 +122,7 @@ object Rules {
                     .filter { it.isNotEmpty() }
                 val acronym = words.any { w -> w.length > 1 && w.all { it.isUpperCase() } }
                 if (words.size !in 2..4 || acronym || !words.all { it[0].isUpperCase() }) null
-                else "${words.last()} ${words.first()[0]}"
+                else "${words.last()} ${words.first()}"
             }
             .distinct()
             .take(3)

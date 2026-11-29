@@ -85,6 +85,16 @@
             android:screenOrientation="portrait" />
 
         <activity
+            android:name=".SpanishActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".BookActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".ScoutActivity"
             android:exported="false"
             android:screenOrientation="portrait" />

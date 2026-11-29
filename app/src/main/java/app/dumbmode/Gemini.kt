@@ -120,4 +120,36 @@ object Gemini {
             $qa
         """.trimIndent()
     }
+
+    /** Questions about a passage from a Spanish book, asked in English. */
+    fun storyQuestionsPrompt(text: String) = """
+        You are checking whether a learner understood a passage they read in Spanish.
+        Write exactly 3 short open questions, in English, that can be answered from the passage below.
+        Ask about what happens, who is involved and what they want or feel, and why something happens.
+        Ask about the most recent part of the passage as much as the start. Do not ask about exact wording or numbers.
+        Reply only with JSON in this form: {"questions":["...","...","..."]}
+
+        PASSAGE (Spanish):
+        ${text.takeLast(MAX_ARTICLE_CHARS)}
+    """.trimIndent()
+
+    fun storyGradePrompt(text: String, questions: List<String>, answers: List<String>): String {
+        val qa = questions.indices.joinToString("\n\n") { i ->
+            "Question ${i + 1}: ${questions[i]}\nReader's answer ${i + 1}: ${answers.getOrElse(i) { "" }}"
+        }
+        return """
+            You are marking a language learner's answers about a passage they read in Spanish. They may answer
+            in English or Spanish. Mark generously: an answer is ok if it shows they understood what happens,
+            even if brief or imperfect, and spelling and grammar do not matter. It is not ok if it is blank,
+            off-topic, or contradicts the passage. Give each answer one short, kind sentence of feedback in English.
+            Reply only with JSON in this form:
+            {"results":[{"ok":true,"comment":"..."},{"ok":false,"comment":"..."},{"ok":true,"comment":"..."}]}
+            with one entry per question, in order.
+
+            PASSAGE (Spanish):
+            ${text.takeLast(MAX_ARTICLE_CHARS)}
+
+            $qa
+        """.trimIndent()
+    }
 }

@@ -22,6 +22,8 @@ class QuizActivity : Activity() {
     private var started = false
     /** True when the standard questions are used and answers are marked on the phone. */
     private var offline = false
+    /** A passage from the Spanish reader, rather than a paper. */
+    private val story get() = article.id.startsWith("es_")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,7 +76,7 @@ class QuizActivity : Activity() {
         }
         message("Writing your questions…")
         Net.bg({
-            val arr = Gemini.json(prefs, Gemini.questionsPrompt(articleText)).getJSONArray("questions")
+            val arr = Gemini.json(prefs, if (story) Gemini.storyQuestionsPrompt(articleText) else Gemini.questionsPrompt(articleText)).getJSONArray("questions")
             (0 until arr.length()).map { arr.getString(it) }.filter { it.isNotBlank() }.take(3)
         }) { r ->
             r.onSuccess {
@@ -108,7 +110,7 @@ class QuizActivity : Activity() {
             top = 10,
         )
         body.add(pill("Use standard questions", Palette.ACCENT) {
-            questions = Rules.STANDARD_QUESTIONS
+            questions = if (story) BookRules.STANDARD_QUESTIONS else Rules.STANDARD_QUESTIONS
             offline = true
             showQuestions()
         }, top = 20)
@@ -117,7 +119,7 @@ class QuizActivity : Activity() {
     }
 
     private fun markOffline(answers: List<String>): List<Pair<Boolean, String>> = answers.map {
-        if (Rules.offlineOk(it, articleText)) true to "Counts: it's about this article."
+        if (if (story) BookRules.offlineOk(it, articleText) else Rules.offlineOk(it, articleText)) true to "Counts: it's about this article."
         else false to "Needs at least 15 words that clearly draw on the article."
     }
 
@@ -157,7 +159,7 @@ class QuizActivity : Activity() {
         }
         message("Marking…")
         Net.bg({
-            val arr = Gemini.json(prefs, Gemini.gradePrompt(articleText, questions, answers)).getJSONArray("results")
+            val arr = Gemini.json(prefs, if (story) Gemini.storyGradePrompt(articleText, questions, answers) else Gemini.gradePrompt(articleText, questions, answers)).getJSONArray("results")
             (0 until arr.length()).map {
                 val o = arr.getJSONObject(it)
                 o.optBoolean("ok", false) to o.optString("comment")

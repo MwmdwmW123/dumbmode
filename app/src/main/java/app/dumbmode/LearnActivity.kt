@@ -106,8 +106,25 @@ class LearnActivity : Activity() {
         }, top = 12)
 
         page.addDivider()
-        page.add(heading("Coming next"), top = 18)
-        page.add(text("Spanish reading with questions.", 15f, Palette.DIM), top = 6)
+        page.add(heading("Spanish reading"), top = 18)
+        val book = Books.load(this, prefs.currentBook)
+        page.add(
+            text(
+                "Read a book in Spanish, tapping words to translate them. ${Rules.ARTICLE_READ_MS / 60_000} minutes of reading, " +
+                    "then questions, earn ${Rules.REWARD_MINUTES} minutes." + (book?.let { " Reading: ${it.title}." } ?: ""),
+                15f,
+                Palette.DIM,
+            ),
+            top = 6,
+        )
+        if (book != null) {
+            page.add(pill("Continue ${book.title.take(40)}", Palette.ACCENT) {
+                startActivity(Intent(this, BookActivity::class.java).putExtra(BookActivity.EXTRA_BOOK, book.id))
+            }, top = 12)
+        }
+        page.add(pill("Spanish books and saved words", if (book == null) Palette.ACCENT else Palette.FG) {
+            startActivity(Intent(this, SpanishActivity::class.java))
+        }, top = 10)
 
         page.addDivider(28)
         page.add(pill("Back") { finish() }, top = 20)

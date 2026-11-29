@@ -203,6 +203,18 @@ class Prefs(ctx: Context) {
         get() = sp.getString("currentArticle", "") ?: ""
         set(v) = put { putString("currentArticle", v) }
 
+    // ---- Spanish reading ----------------------------------------------------
+
+    /** The book open in the Spanish reader, or "". */
+    var currentBook: String
+        get() = sp.getString("currentBook", "") ?: ""
+        set(v) = put { putString("currentBook", v) }
+
+    /** Text size in the Spanish reader, in sp. */
+    var bookFontSp: Int
+        get() = sp.getInt("bookFontSp", 20)
+        set(v) = put { putInt("bookFontSp", v) }
+
     // ---- PhD scouting ------------------------------------------------------
 
     /** Read-only GitHub token for the private repo holding scout/feed.json. Stays on this phone. */
