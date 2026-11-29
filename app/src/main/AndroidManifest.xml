@@ -157,6 +157,7 @@
                 <action android:name="app.dumbmode.UNBLOCK_SITE" />
                 <action android:name="app.dumbmode.BROWSERS" />
                 <action android:name="app.dumbmode.TEST_GEMINI" />
+                <action android:name="app.dumbmode.GITHUB_TOKEN" />
             </intent-filter>
         </receiver>
 

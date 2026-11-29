@@ -30,6 +30,15 @@ class PcReceiver : BroadcastReceiver() {
             "UNNEVER" -> if (pkg.isEmpty()) null else { p.neverApps = p.neverApps - pkg; "un-never $pkg" }
             "BLOCK_SITE" -> if (!site.contains('.')) null else { p.blockedSites = p.blockedSites + site; "blocked $site" }
             "UNBLOCK_SITE" -> if (site.isEmpty()) null else { p.blockedSites = p.blockedSites - site; "unblocked $site" }
+            "GITHUB_TOKEN" -> {
+                // Sent from the PC (pc.ps1 github-token) so the token never has to be typed on the phone.
+                val token = intent?.getStringExtra("token")?.trim().orEmpty()
+                if (token.isEmpty()) null else {
+                    p.githubToken = token
+                    Scout.schedule(context)
+                    "github token saved (ending ${token.takeLast(4)})"
+                }
+            }
             "TEST_GEMINI" -> {
                 // Runs on the phone with the phone's saved key; only Google's reply is logged, never the key.
                 val pending = goAsync()
