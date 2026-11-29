@@ -10,6 +10,7 @@
 #   powershell -ExecutionPolicy Bypass -File pc.ps1 unblock-site youtube.com
 #   powershell -ExecutionPolicy Bypass -File pc.ps1 browsers on | off
 #   powershell -ExecutionPolicy Bypass -File pc.ps1 find spotify    (look up an app's package name)
+#   powershell -ExecutionPolicy Bypass -File pc.ps1 github-token     (asks for the PhD-scouting token and sends it to the phone)
 param([string]$cmd = 'status', [string]$arg = '')
 $ErrorActionPreference = 'Stop'
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
@@ -30,6 +31,11 @@ switch ($cmd) {
     'block-site'   { Send 'BLOCK_SITE' @('--es', 'site', $arg) }
     'unblock-site' { Send 'UNBLOCK_SITE' @('--es', 'site', $arg) }
     'browsers'     { Send 'BROWSERS' @('--ez', 'on', $(if ($arg -eq 'on') { 'true' } else { 'false' })) }
+    'github-token' {
+        $secure = Read-Host 'Paste the GitHub token (it is not shown or saved on this PC)' -AsSecureString
+        $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+        Send 'GITHUB_TOKEN' @('--es', 'token', $plain.Trim())
+    }
     'find'         { & $adb shell pm list packages | Select-String $arg | ForEach-Object { $_ -replace 'package:', '' } }
     'status' {
         $xml = & $adb shell run-as app.dumbmode cat shared_prefs/dumbmode.xml | Out-String

@@ -42,8 +42,12 @@ object Bank {
      */
     fun ankiSeen(p: Prefs, studied: Int): Int {
         rollover(p)
-        val delta = Rules.ankiDelta(p.ankiLastSeen, studied)
+        // A count left over from an earlier Anki day says nothing about today's reviews.
+        val day = Rules.ankiDay(java.time.LocalDateTime.now())
+        val last = if (p.ankiLastSeenDay == day) p.ankiLastSeen else -1
+        val delta = Rules.ankiDelta(last, studied)
         p.ankiLastSeen = studied
+        p.ankiLastSeenDay = day
         if (delta <= 0) return 0
         p.ankiToday += delta
         val blocks = p.ankiToday / Rules.ANKI_CARDS_PER_REWARD

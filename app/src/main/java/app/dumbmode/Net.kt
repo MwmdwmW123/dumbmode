@@ -52,7 +52,8 @@ object Net {
     fun friendly(e: Throwable): String {
         val m = e.message ?: e.javaClass.simpleName
         return when {
-            m.startsWith("HTTP 429") -> "Gemini's free limit was reached. Wait a minute and try again."
+            m.startsWith("HTTP 429") || m.contains("RESOURCE_EXHAUSTED") ->
+                "Gemini's free limit is used up on every model tried. A per-minute limit clears in a minute; a daily one resets at midnight US Pacific time (early evening in Australia)."
             m.startsWith("HTTP 400") && m.contains("API key", ignoreCase = true) -> "Gemini rejected the key. Check it in Setup."
             m.startsWith("HTTP 403") || m.startsWith("HTTP 401") -> "Gemini refused the key. Check it in Setup."
             m.startsWith("HTTP 404") -> "That Gemini model name was not found. Check it in Setup."

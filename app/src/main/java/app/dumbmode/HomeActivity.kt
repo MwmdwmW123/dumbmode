@@ -117,6 +117,7 @@ class HomeActivity : Activity() {
         super.onResume()
         if (handOver()) return
         Guard.ensureBlocker(this)
+        Scout.schedule(this)
         refresh(force = true)
         handler.removeCallbacks(tick)
         handler.postDelayed(tick, 1000)
@@ -228,6 +229,9 @@ class HomeActivity : Activity() {
                 startActivity(Intent(this, LearnActivity::class.java))
             }, top = 14, width = WRAP)
         }
+        footer.add(link("PhD scouting") {
+            startActivity(Intent(this, ScoutActivity::class.java))
+        }, top = 14, width = WRAP)
     }
 
     /**

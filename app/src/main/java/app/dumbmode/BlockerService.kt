@@ -110,8 +110,13 @@ class BlockerService : AccessibilityService() {
             if (root.packageName?.toString() != Apps.ANKI_PKG) return
             val studied = findStudied(root, 0) ?: return
             Log.d(TAG, "Anki studied today: $studied")
+            val blocksBefore = prefs.ankiBlocks
             val earned = Bank.ankiSeen(prefs, studied)
-            if (earned > 0) toast("+$earned minutes of smart time from Anki")
+            if (earned > 0) {
+                toast("+$earned minutes of smart time from Anki")
+            } else if (prefs.ankiBlocks > blocksBefore) {
+                toast("Anki reward reached, but today's ${prefs.dailyCapMin}-minute cap is already full")
+            }
         } catch (e: Exception) {
             // AnkiDroid's screen could not be read this time.
         }

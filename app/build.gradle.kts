@@ -35,5 +35,7 @@ android {
 }
 
 dependencies {
+    // Reads the text in photos of pages, on the phone (no network, no Gemini quota).
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     testImplementation("junit:junit:4.13.2")
 }

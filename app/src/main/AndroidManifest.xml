@@ -14,6 +14,9 @@
     <!-- Articles from Europe PMC and the Gemini questions. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Keeps the twice-daily PhD feed check scheduled after a restart. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Needed to list the apps installed on the phone. -->
     <queries>
         <package android:name="com.ichi2.anki" />
@@ -71,6 +74,17 @@
             android:screenOrientation="portrait" />
 
         <activity
+            android:name=".ReadThisActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ScoutActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".ArticlesActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
@@ -103,6 +117,12 @@
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
 
@@ -137,8 +157,15 @@
                 <action android:name="app.dumbmode.UNBLOCK_SITE" />
                 <action android:name="app.dumbmode.BROWSERS" />
                 <action android:name="app.dumbmode.TEST_GEMINI" />
+                <action android:name="app.dumbmode.GITHUB_TOKEN" />
             </intent-filter>
         </receiver>
+
+        <!-- Checks the PhD feed in the background and posts pressing notifications. -->
+        <service
+            android:name=".ScoutJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <service
             android:name=".BlockerService"

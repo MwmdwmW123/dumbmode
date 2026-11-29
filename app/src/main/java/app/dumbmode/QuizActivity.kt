@@ -20,6 +20,8 @@ class QuizActivity : Activity() {
     private var questions: List<String> = emptyList()
     private val inputs = ArrayList<EditText>()
     private var started = false
+    /** True when the standard questions are used and answers are marked on the phone. */
+    private var offline = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,14 +53,23 @@ class QuizActivity : Activity() {
         body.add(pill("Back to the article") { finish() }, top = 12)
     }
 
-    private fun ask() {
-        if (prefs.geminiKey.isBlank()) {
-            message("Add your free Gemini key in Setup first. Setup opens in smart mode.", Palette.WARN)
-            return
-        }
+    private fun ask(fresh: Boolean = false) {
         articleText = Articles.cachedText(this, article.id) ?: ""
         if (articleText.isEmpty()) {
             message("The article text is missing. Go back and let it load.", Palette.WARN)
+            return
+        }
+        if (!fresh) {
+            val saved = savedQuestions()
+            if (saved.size >= 2) {
+                questions = saved
+                offline = false
+                showQuestions()
+                return
+            }
+        }
+        if (prefs.geminiKey.isBlank()) {
+            offerStandard("There's no Gemini key yet (add it in Setup, which opens in smart mode).")
             return
         }
         message("Writing your questions…")
@@ -67,13 +78,47 @@ class QuizActivity : Activity() {
             (0 until arr.length()).map { arr.getString(it) }.filter { it.isNotBlank() }.take(3)
         }) { r ->
             r.onSuccess {
-                if (it.size < 2) message("Gemini didn't write usable questions.", Palette.WARN) { ask() }
+                if (it.size < 2) message("Gemini didn't write usable questions.", Palette.WARN) { ask(true) }
                 else {
                     questions = it
+                    offline = false
+                    prefs.setQuiz(article.id, org.json.JSONArray(it).toString())
                     showQuestions()
                 }
-            }.onFailure { message(Net.friendly(it), Palette.WARN) { ask() } }
+            }.onFailure {
+                if (Gemini.isQuota(it)) offerStandard(Net.friendly(it))
+                else message(Net.friendly(it), Palette.WARN) { ask(fresh) }
+            }
         }
+    }
+
+    private fun savedQuestions(): List<String> = try {
+        val arr = org.json.JSONArray(prefs.quiz(article.id).ifBlank { "[]" })
+        (0 until arr.length()).map { arr.getString(it) }
+    } catch (e: Exception) {
+        emptyList()
+    }
+
+    /** Gemini can't help right now, so offer the three standard questions, marked on the phone. */
+    private fun offerStandard(why: String) {
+        header()
+        body.add(text(why, 16f, Palette.WARN), top = 20)
+        body.add(
+            text("You can answer three standard questions instead. They're marked on the phone: an answer counts if it's at least 15 words and clearly about this article.", 15f, Palette.DIM),
+            top = 10,
+        )
+        body.add(pill("Use standard questions", Palette.ACCENT) {
+            questions = Rules.STANDARD_QUESTIONS
+            offline = true
+            showQuestions()
+        }, top = 20)
+        if (prefs.geminiKey.isNotBlank()) body.add(pill("Try Gemini again") { ask(true) }, top = 12)
+        body.add(pill("Back to the article") { finish() }, top = 12)
+    }
+
+    private fun markOffline(answers: List<String>): List<Pair<Boolean, String>> = answers.map {
+        if (Rules.offlineOk(it, articleText)) true to "Counts: it's about this article."
+        else false to "Needs at least 15 words that clearly draw on the article."
     }
 
     private fun showQuestions() {
@@ -106,6 +151,10 @@ class QuizActivity : Activity() {
 
     private fun grade() {
         val answers = inputs.map { it.text.toString().trim() }
+        if (offline) {
+            showResult(answers, markOffline(answers))
+            return
+        }
         message("Marking…")
         Net.bg({
             val arr = Gemini.json(prefs, Gemini.gradePrompt(articleText, questions, answers)).getJSONArray("results")
@@ -116,6 +165,11 @@ class QuizActivity : Activity() {
         }) { r ->
             r.onSuccess { showResult(answers, it) }
              .onFailure { e ->
+                 if (Gemini.isQuota(e)) {
+                     // Out of quota after the questions were written: mark on the phone instead.
+                     showResult(answers, markOffline(answers))
+                     return@onFailure
+                 }
                  message(Net.friendly(e), Palette.WARN) {
                      header()
                      showQuestions()
@@ -151,7 +205,7 @@ class QuizActivity : Activity() {
             body.add(pill("Done", Palette.ACCENT) { finish() }, top = 20)
         } else {
             body.add(text("$ok of ${questions.size} right. You need ${(questions.size * 2 + 2) / 3}.", 18f, Palette.WARN), top = 20)
-            body.add(pill("New questions") { ask() }, top = 20)
+            body.add(pill("New questions") { prefs.setQuiz(article.id, ""); ask(true) }, top = 20)
             body.add(pill("Back to the article") { finish() }, top = 12)
         }
     }

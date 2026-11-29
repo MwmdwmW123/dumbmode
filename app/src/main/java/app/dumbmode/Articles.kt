@@ -267,6 +267,55 @@ object Articles {
     fun cachedText(ctx: Context, id: String): String? =
         cacheFile(ctx, id).takeIf { it.exists() }?.readText()
 
+    /** Saves text you added yourself (photos or pasted text) as an article's text. */
+    fun saveText(ctx: Context, id: String, text: String) {
+        cacheFile(ctx, id).writeText(text)
+    }
+
+    /**
+     * Finds papers by title, DOI or PMID on Europe PMC (any journal). Those with
+     * open full text come first, since only they can be read here in full.
+     */
+    fun search(query: String, count: Int = 8): List<Article> {
+        val q = query.trim()
+        val epmcQuery = when {
+            Regex("""^10\.\d{4,9}/\S+$""").matches(q) -> "DOI:\"$q\""
+            Regex("""^\d{6,9}$""").matches(q) -> "EXT_ID:$q"
+            Regex("""^PMC\d+$""", RegexOption.IGNORE_CASE).matches(q) -> "PMCID:${q.uppercase()}"
+            else -> "TITLE:\"$q\" OR ($q)"
+        }
+        val url = "$EPMC/search?query=${enc(epmcQuery)}&format=json&pageSize=$count&resultType=core"
+        val arr = JSONObject(Net.get(url)).getJSONObject("resultList").optJSONArray("result")
+            ?: return emptyList()
+        val out = ArrayList<Article>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            val pmcid = o.optString("pmcid")
+            val doi = o.optString("doi")
+            val journal = o.optJSONObject("journalInfo")?.optJSONObject("journal")?.optString("title") ?: ""
+            val year = o.optString("pubYear")
+            val open = pmcid.isNotEmpty() && o.optString("isOpenAccess") == "Y"
+            val link = when {
+                pmcid.isNotEmpty() -> "https://europepmc.org/article/PMC/$pmcid"
+                doi.isNotEmpty() -> "https://doi.org/$doi"
+                else -> "https://europepmc.org/article/${o.optString("source")}/${o.optString("id")}"
+            }
+            out.add(
+                Article(
+                    id = if (pmcid.isNotEmpty()) "epmc_$pmcid" else Article.idForUrl(link),
+                    title = plain(o.optString("title")).trimEnd('.'),
+                    source = (listOf(journal, year).filter { it.isNotEmpty() } +
+                        if (open) "open full text" else "may be paywalled").joinToString(" · "),
+                    url = link,
+                    pmcid = if (open) pmcid else "",
+                    doi = doi,
+                    abstract = plain(o.optString("abstractText")),
+                )
+            )
+        }
+        return out.sortedByDescending { it.pmcid.isNotEmpty() }
+    }
+
     /** Gets the full text of an article, or throws a readable error. Run off the main thread. */
     fun loadText(ctx: Context, a: Article): String {
         cachedText(ctx, a.id)?.let { return it }

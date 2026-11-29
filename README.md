@@ -57,6 +57,7 @@ The code is in `app/src/main/java/app/dumbmode/`:
 | `AppListActivity.kt` | App list and app chooser |
 | `Rules.kt` | The hurdle rules (tested in `app/src/test`) |
 | `Apps.kt` | Which apps are suggested and which system parts are never blocked |
+| `ScoutActivity.kt`, `Scout.kt`, `ScoutRules.kt` | PhD scouting screen, feed fetch from GitHub, twice-daily check and notifications |
 
 Rebuild with `powershell -ExecutionPolicy Bypass -File build.ps1`, then run `install.ps1` again.
 

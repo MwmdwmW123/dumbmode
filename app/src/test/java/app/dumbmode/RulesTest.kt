@@ -108,6 +108,11 @@ class RulesTest {
         assertEquals(1, Rules.studiedToday("Studied 1 card in 1 minute today"))
         assertEquals(0, Rules.studiedToday("studied 0 cards today"))
         assertEquals(null, Rules.studiedToday("Default deck"))
+        assertEquals(15, Rules.studiedToday("Studied\u00A015\u00A0cards in 3\u00A0minutes today"))
+        assertEquals(15, Rules.studiedToday("15 cards studied in 3 minutes today"))
+        // Exactly what AnkiDroid 2.25.3 shows, with its invisible direction marks.
+        assertEquals(0, Rules.studiedToday("Studied \u20680\u2069 cards \u2068in \u20680\u2069 seconds\u2069 today (0s/card)"))
+        assertEquals(15, Rules.studiedToday("Studied \u206815\u2069 cards \u2068in \u20683\u2069 minutes\u2069 today (12s/card)"))
     }
 
     @Test
@@ -117,6 +122,12 @@ class RulesTest {
         assertEquals(0, Rules.ankiDelta(35, 35))
         // AnkiDroid's day reset at 4 am: 3 reviews since then.
         assertEquals(3, Rules.ankiDelta(35, 3))
+    }
+
+    @Test
+    fun ankiDayStartsAtFourAm() {
+        assertEquals("2026-11-28", Rules.ankiDay(java.time.LocalDateTime.of(2026, 11, 29, 3, 59)))
+        assertEquals("2026-11-29", Rules.ankiDay(java.time.LocalDateTime.of(2026, 11, 29, 4, 0)))
     }
 
     @Test

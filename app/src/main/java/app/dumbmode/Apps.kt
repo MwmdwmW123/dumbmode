@@ -66,6 +66,7 @@ object Apps {
         "com.google.android.calculator",         // Calculator
         "com.google.android.calendar",           // Calendar
         "com.google.android.apps.maps",          // Maps
+        "com.grofsoft.tripview",                 // TripView
     )
 
     fun suggestedDefaults(installed: List<AppEntry>): Set<String> =
