@@ -133,7 +133,17 @@ class ReaderActivity : Activity() {
 
         root.addView(page, FrameLayout.LayoutParams(MATCH, MATCH))
         setContentView(root)
-        web.loadUrl(url)
+        if (url.isBlank()) {
+            // Photos and pasted text have no web page: show their saved text instead.
+            val body = android.text.TextUtils.htmlEncode(Articles.cachedText(this, article.id) ?: "")
+                .replace("\n\n", "</p><p>").replace("\n", "<br>")
+            val html = "<html><head><meta name='viewport' content='width=device-width, initial-scale=1'>" +
+                "<style>body{font:18px/1.6 serif;margin:20px;color:#111}</style></head>" +
+                "<body><h2>${android.text.TextUtils.htmlEncode(article.title)}</h2><p>$body</p></body></html>"
+            web.loadDataWithBaseURL(null, html, "text/html", "utf-8", null)
+        } else {
+            web.loadUrl(url)
+        }
 
         if (review) {
             questions.visibility = android.view.View.GONE

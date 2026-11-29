@@ -66,7 +66,7 @@ class LearnActivity : Activity() {
         page.add(
             text(
                 "Read for ${Rules.ARTICLE_READ_MS / 60_000} minutes, then get 2 of 3 questions right for ${Rules.REWARD_MINUTES} minutes. " +
-                    "$queued saved for later. Share articles from the Google app to add them.",
+                    "$queued saved for later. Add your own with Read this, or share links and photos to Dumb Mode.",
                 15f,
                 Palette.DIM,
             ),
@@ -84,6 +84,9 @@ class LearnActivity : Activity() {
         }, top = 12)
         page.add(pill("Reading list (${Articles.eligibleQueue(prefs).size} to read, ${Articles.readList(prefs).size} read)") {
             startActivity(Intent(this, LibraryActivity::class.java))
+        }, top = 10)
+        page.add(pill("Read this: add a paper, link or photos") {
+            startActivity(Intent(this, ReadThisActivity::class.java))
         }, top = 10)
 
         page.addDivider()
