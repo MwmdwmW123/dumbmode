@@ -284,6 +284,20 @@ object Articles {
             Regex("""^PMC\d+$""", RegexOption.IGNORE_CASE).matches(q) -> "PMCID:${q.uppercase()}"
             else -> "TITLE:\"$q\" OR ($q)"
         }
+        return queryEpmc(epmcQuery, count).sortedByDescending { it.pmcid.isNotEmpty() }
+    }
+
+    /**
+     * The latest open-access papers by any of [authors] ("Surname I" form, as
+     * from [Rules.piAuthors]), newest first. Run off the main thread.
+     */
+    fun byAuthors(authors: List<String>, count: Int = 5): List<Article> {
+        if (authors.isEmpty()) return emptyList()
+        val who = authors.joinToString(" OR ") { "AUTH:\"$it\"" }
+        return queryEpmc("($who) AND OPEN_ACCESS:y sort_date:y", count).filter { it.pmcid.isNotEmpty() }
+    }
+
+    private fun queryEpmc(epmcQuery: String, count: Int): List<Article> {
         val url = "$EPMC/search?query=${enc(epmcQuery)}&format=json&pageSize=$count&resultType=core"
         val arr = JSONObject(Net.get(url)).getJSONObject("resultList").optJSONArray("result")
             ?: return emptyList()
@@ -313,7 +327,7 @@ object Articles {
                 )
             )
         }
-        return out.sortedByDescending { it.pmcid.isNotEmpty() }
+        return out
     }
 
     /** Gets the full text of an article, or throws a readable error. Run off the main thread. */

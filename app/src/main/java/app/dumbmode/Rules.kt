@@ -106,6 +106,28 @@ object Rules {
         return words.filter { it.length >= 6 }.toSet().count { it in article } >= 3
     }
 
+    /**
+     * The supervisors named in an advert's PI line, as Europe PMC author names
+     * ("Nathalie Feiner & Julien Dutheil" -> ["Feiner N", "Dutheil J"]). At most 3.
+     * Lines with no person in them, such as "Programme (rotations)", give nothing.
+     */
+    fun piAuthors(pi: String): List<String> {
+        val titles = setOf("prof", "professor", "dr", "a/prof", "assoc", "associate", "mr", "ms", "mrs")
+        return pi.replace(Regex("""\([^)]*\)"""), " ")
+            .split(Regex("""\s*(?:[&;,/+]|\band\b|\bwith\b)\s*"""))
+            .mapNotNull { part ->
+                val words = part.trim().split(Regex("""\s+"""))
+                    .map { it.trim('.', ':') }
+                    .dropWhile { it.isEmpty() || it[0].isLowerCase() || it.lowercase() in titles }
+                    .filter { it.isNotEmpty() }
+                val acronym = words.any { w -> w.length > 1 && w.all { it.isUpperCase() } }
+                if (words.size !in 2..4 || acronym || !words.all { it[0].isUpperCase() }) null
+                else "${words.last()} ${words.first()[0]}"
+            }
+            .distinct()
+            .take(3)
+    }
+
     /** AnkiDroid's own day, which starts at 4 am, as yyyy-MM-dd. */
     fun ankiDay(now: java.time.LocalDateTime): String = now.minusHours(4).toLocalDate().toString()
 

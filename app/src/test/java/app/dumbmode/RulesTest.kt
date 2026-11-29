@@ -189,4 +189,15 @@ class RulesTest {
     fun defaultPhraseIsLongEnough() {
         assertTrue(Rules.DEFAULT_PHRASE.length >= Rules.MIN_PHRASE_LENGTH)
     }
+
+    @Test
+    fun supervisorNamesFromPiLine() {
+        assertEquals(listOf("Feiner N", "Dutheil J"), Rules.piAuthors("Nathalie Feiner & Julien Dutheil"))
+        assertEquals(listOf("Jiggins C", "North H"), Rules.piAuthors("Chris Jiggins; day-to-day Henry North"))
+        assertEquals(listOf("Scally A"), Rules.piAuthors("Prof. Aylwyn Scally"))
+        assertEquals(listOf("Traulsen A", "Sieber M"), Rules.piAuthors("Arne Traulsen & Michael Sieber (with Jamie Winternitz, Hamburg)"))
+        assertEquals(emptyList<String>(), Rules.piAuthors("Programme (rotations)"))
+        assertEquals(emptyList<String>(), Rules.piAuthors(""))
+        assertEquals(listOf("Potgieter A"), Rules.piAuthors("Andries Potgieter (UQ QAAFI); CSIRO Rodent Pest Management"))
+    }
 }

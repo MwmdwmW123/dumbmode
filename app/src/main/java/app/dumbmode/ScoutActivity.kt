@@ -15,6 +15,9 @@ class ScoutActivity : Activity() {
     private var status = ""
     private var showHidden = false
 
+    /** Supervisor papers by advert id: null while loading, then the list (or an error line). */
+    private val papers = HashMap<String, Result<List<Article>>?>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = Prefs(this)
@@ -135,8 +138,67 @@ class ScoutActivity : Activity() {
             page.add(text(note, 14f, color), top = 4)
             if (i.fit.isNotBlank()) page.add(text(i.fit, 15f), top = 6)
             if (i.url.isNotBlank()) page.add(link("Open advert", color = Palette.ACCENT) { open(i.url, i.title) })
+            supervisorPapers(page, i)
             page.add(choiceRow(i.id), top = 8)
         }
+    }
+
+    /**
+     * "Supervisor's papers": the PI's latest open-access papers from Europe PMC.
+     * They read and reward exactly like any other article.
+     */
+    private fun supervisorPapers(page: LinearLayout, i: ScoutItem) {
+        val authors = Rules.piAuthors(i.pi)
+        if (authors.isEmpty()) return
+        val open = papers.containsKey(i.id)
+        page.add(link(if (open) "Hide supervisor's papers" else "Supervisor's papers", color = Palette.ACCENT) {
+            if (open) papers.remove(i.id) else loadPapers(i, authors)
+            render()
+        })
+        if (!open) return
+        val r = papers[i.id]
+        when {
+            r == null -> page.add(text("Finding papers by ${authors.joinToString(", ")}…", 14f, Palette.DIM), top = 4)
+            r.isFailure -> page.add(text(Net.friendly(r.exceptionOrNull()!!), 14f, Palette.WARN), top = 4)
+            r.getOrThrow().isEmpty() -> page.add(text("No open-access papers found for ${authors.joinToString(", ")}.", 14f, Palette.DIM), top = 4)
+            else -> for (a in r.getOrThrow()) {
+                val done = a.id in prefs.done
+                page.add(text(a.title, 15f, if (done) Palette.DIM else Palette.FG), top = 10)
+                page.add(text(a.source.replace(" · open full text", ""), 13f, Palette.DIM), top = 2)
+                val r2 = row()
+                if (done) {
+                    r2.add(text("Already read", 14f, Palette.DIM), width = WRAP)
+                } else {
+                    r2.add(link("Read now", color = Palette.ACCENT) { readNow(a) }, width = WRAP)
+                    val queued = Articles.queue(prefs).any { it.id == a.id }
+                    r2.add(link(if (queued) "On read later" else "Read later") {
+                        if (!queued) {
+                            Articles.addToQueue(prefs, a)
+                            render()
+                        }
+                    }, width = WRAP, top = 18)
+                }
+                page.add(r2)
+            }
+        }
+    }
+
+    private fun loadPapers(i: ScoutItem, authors: List<String>) {
+        papers[i.id] = null
+        Net.bg({ Articles.byAuthors(authors).map { it.copy(source = "${i.pi.take(40)} · ${it.source}") } }) { r ->
+            if (papers.containsKey(i.id)) {
+                papers[i.id] = r
+                render()
+            }
+        }
+    }
+
+    /** Same path as choosing an article on the Articles screen: it becomes the selected article. */
+    private fun readNow(a: Article) {
+        Articles.putBack(prefs)
+        Articles.removeFromQueue(prefs, a.id)
+        Articles.select(prefs, a)
+        startActivity(Intent(this, ReaderActivity::class.java).putExtra(ReaderActivity.EXTRA_ARTICLE, a.toJson().toString()))
     }
 
     /** "Interested" and "Not interested". Tapping the chosen one again clears it. */
