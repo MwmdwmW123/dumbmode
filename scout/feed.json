@@ -1,169 +1,206 @@
 {
- "version": 1,
- "generated": "2026-11-25T21:30:00Z",
- "week": "2026-11-26",
- "summary": "New: Scally spatial demography (Cambridge DTP, due 8 Dec) and a UQ–CSIRO pest-modelling iPhD.",
- "items": [
-  {
-   "id": "2026-11-26-cam-scally-spatial-demography",
-   "section": "top",
-   "title": "Demography and population genetics in ancient and historical landscapes",
-   "pi": "Aylwyn Scally",
-   "institution": "Genetics, University of Cambridge (BBSRC DTP, TRG27-GEN-AS1)",
-   "country": "UK",
-   "deadline": "2026-12-08",
-   "start": "2027-10-01",
-   "funding": "DTP: fees + £21,805 stipend; up to 30% international",
-   "eligibility": "eligible",
-   "eligibility_note": "High 2:1 Honours, no Master's needed (DTP rules)",
-   "fit": "Simulation and inference of migration and spatial demography from genealogies and IBD; matches the sharing spectrum and your aDNA work.",
-   "url": "https://bbsrcdtp.lifesci.cam.ac.uk/project-reference-trg27-gen-as1",
-   "pressing": true
-  },
-  {
-   "id": "2026-11-19-plon-feiner-demography",
-   "section": "top",
-   "title": "Demographic modelling of wall lizards inhabiting island archipelagos",
-   "pi": "Nathalie Feiner & Julien Dutheil (MPI); Tobias Uller (Lund)",
-   "institution": "IMPRS Evolutionary Biology, MPI Plön",
-   "country": "Germany",
-   "deadline": "2027-01-10",
-   "start": "2027-09-01",
-   "funding": "Funded throughout programme (amount not stated)",
-   "eligibility": "unclear",
-   "eligibility_note": "Asks for MSc 'or equivalent'; email imprs@evolbio.mpg.de to confirm Honours",
-   "fit": "Estimates Ne changes, divergence and historical gene flow vs fragmentation: the drift vs gene-flow problem behind the sharing spectrum.",
-   "url": "https://www.evolbio.mpg.de/3024391/open-projects",
-   "pressing": true
-  },
-  {
-   "id": "2026-11-19-ista",
-   "section": "top",
-   "title": "ISTA PhD Program",
-   "pi": "Programme (rotations)",
-   "institution": "ISTA",
-   "country": "Austria",
-   "deadline": "2027-01-08",
-   "start": "2027-09-15",
-   "funding": "Salaried €3,053–3,673/month ×14, no tuition",
-   "eligibility": "eligible",
-   "eligibility_note": "Bachelor's and Master's students are eligible",
-   "fit": "Top theory environment taking Bachelor's-level applicants on full salary.",
-   "url": "https://phd.ista.ac.at/phd-application-admission/",
-   "pressing": false
-  },
-  {
-   "id": "2026-11-19-cam-jiggins-ibd",
-   "section": "top",
-   "title": "IBD demographic inference & connectivity in crop-pest moths",
-   "pi": "Chris Jiggins; Henry North",
-   "institution": "Zoology, University of Cambridge",
-   "country": "UK",
-   "deadline": "2026-12-08",
-   "start": "2027-10-01",
-   "funding": "Competitive, not guaranteed",
-   "eligibility": "unclear",
-   "eligibility_note": "Entry requirements not checked; PI permission needed",
-   "fit": "Dispersal/connectivity inference in spreading pests, close to the starling work.",
-   "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blzopdzoo",
-   "pressing": false
-  },
-  {
-   "id": "2026-11-26-uq-csiro-mouse-plagues",
-   "section": "broad",
-   "title": "Forecasting and managing mouse plagues in the Australian grainbelt (CSIRO iPhD)",
-   "pi": "Andries Potgieter (UQ QAAFI); CSIRO Rodent Pest Management",
-   "institution": "University of Queensland + CSIRO Health & Biosecurity",
-   "country": "Australia",
-   "deadline": "2027-01-31",
-   "start": "",
-   "funding": "$39,220/yr + tuition; iPhD adds $12k/yr top-up and $13k/yr operating",
-   "eligibility": "unclear",
-   "eligibility_note": "Domestic only (you qualify); Honours entry not stated",
-   "fit": "CSIRO biosecurity pest population modelling, but no genetics.",
-   "url": "https://study.uq.edu.au/study-options/phd-mphil-professional-doctorate/projects/forecasting-extreme-animal-population-events-modelling-house-mouse-plagues-australian-grainbelt",
-   "pressing": false
-  },
-  {
-   "id": "2026-11-19-plon-traulsen-games",
-   "section": "broad",
-   "title": "Stochastic evolutionary games in finite populations",
-   "pi": "Arne Traulsen",
-   "institution": "IMPRS Evolutionary Biology, MPI Plön",
-   "country": "Germany",
-   "deadline": "2027-01-10",
-   "start": "2027-09-01",
-   "funding": "Funded (amount not stated)",
-   "eligibility": "unclear",
-   "eligibility_note": "MSc 'or equivalent'",
-   "fit": "Pure stochastic finite-population theory.",
-   "url": "https://www.evolbio.mpg.de/3024391/open-projects",
-   "pressing": false
-  },
-  {
-   "id": "2026-11-19-cam-bbsrc-dtp",
-   "section": "broad",
-   "title": "Cambridge Biosciences (BBSRC) DTP",
-   "pi": "Programme",
-   "institution": "University of Cambridge",
-   "country": "UK",
-   "deadline": "2026-12-08",
-   "start": "2027-10-01",
-   "funding": "Fees + £21,805 stipend; up to 30% international",
-   "eligibility": "eligible",
-   "eligibility_note": "High 2:1 Honours; no Master's needed",
-   "fit": "Guaranteed international package into Cambridge evolution groups.",
-   "url": "https://bbsrcdtp.lifesci.cam.ac.uk/how-apply",
-   "pressing": false
-  },
-  {
-   "id": "2026-11-19-plon-traulsen-immunity",
-   "section": "broad",
-   "title": "Modelling sex-specific differences in immunity",
-   "pi": "Arne Traulsen & Michael Sieber",
-   "institution": "IMPRS Evolutionary Biology, MPI Plön",
-   "country": "Germany",
-   "deadline": "2027-01-10",
-   "start": "2027-09-01",
-   "funding": "Funded (amount not stated)",
-   "eligibility": "unclear",
-   "eligibility_note": "MSc 'or equivalent'",
-   "fit": "Mathematical evolutionary modelling; borderline.",
-   "url": "https://www.evolbio.mpg.de/3024391/open-projects",
-   "pressing": false
-  }
- ],
- "deadlines": [
-  {
-   "date": "2026-12-01",
-   "name": "UC Davis Population Biology (year not shown on page)",
-   "url": "https://pbg.ucdavis.edu/apply"
-  },
-  {
-   "date": "2026-12-02",
-   "name": "Edinburgh E5 DTP (date unverified)",
-   "url": "https://e5-dtp.ed.ac.uk/e5-dtp-application-for-2027-opening-soon/entry-and-eligibility-criteria"
-  },
-  {
-   "date": "2026-12-08",
-   "name": "Cambridge BBSRC DTP + Cambridge funding deadline",
-   "url": "https://bbsrcdtp.lifesci.cam.ac.uk/how-apply"
-  },
-  {
-   "date": "2027-01-08",
-   "name": "ISTA PhD",
-   "url": "https://phd.ista.ac.at/phd-application-admission/"
-  },
-  {
-   "date": "2027-01-10",
-   "name": "MPI Plön IMPRS",
-   "url": "https://www.evolbio.mpg.de/3024391/open-projects"
-  },
-  {
-   "date": "2027-01-31",
-   "name": "UQ–CSIRO mouse-plague iPhD EOI",
-   "url": "https://study.uq.edu.au/study-options/phd-mphil-professional-doctorate/projects/forecasting-extreme-animal-population-events-modelling-house-mouse-plagues-australian-grainbelt"
-  }
- ],
- "digest": "scout/digest-2026-11-26.md"
+  "version": 1,
+  "generated": "2026-12-03",
+  "week": "3 Dec 2026",
+  "summary": "Three new ARIES DTP projects (UEA red squirrel historical genomics is the strongest) close 16 Dec, plus a theory lab at Kentucky. Cambridge DTP closes 8 Dec. Plön now looks Master's-only.",
+  "items": [
+    {
+      "id": "2026-12-03-uea-bergstrom-red-squirrel",
+      "section": "top",
+      "title": "Historical genomics of the declining red squirrel in Britain",
+      "pi": "Anders Bergström",
+      "institution": "University of East Anglia (ARIES DTP)",
+      "country": "UK",
+      "deadline": "2026-12-16",
+      "start": "1 Oct 2027",
+      "funding": "Fully funded: fees, £21,805 stipend, research grant; limited international places",
+      "eligibility": "eligible",
+      "eligibility_note": "Asks only for a first degree in biology, genetics or similar; no Master's mentioned",
+      "fit": "Historical and modern genomes to test translocation \"genetic swamping\" and ancestry loss: founder effects and admixture in introduced populations, plus aDNA.",
+      "url": "https://aries-dtp.ac.uk/studentships/bergstrom/",
+      "pressing": true
+    },
+    {
+      "id": "2026-12-03-ei-haerty-fisheries",
+      "section": "top",
+      "title": "Genetic diversity and population structure of wild fisheries species",
+      "pi": "Wilfried Haerty (with Cefas)",
+      "institution": "Earlham Institute (ARIES DTP, CASE with Cefas)",
+      "country": "UK",
+      "deadline": "2026-12-16",
+      "start": "1 Oct 2027",
+      "funding": "Fully funded: fees, £21,805 stipend; limited international places",
+      "eligibility": "eligible",
+      "eligibility_note": "First degree in biology, population genetics, bioinformatics or similar; no Master's mentioned",
+      "fit": "Population structure and demography of tuna and herring for fisheries management, with a government agency partner.",
+      "url": "https://aries-dtp.ac.uk/studentships/haerty/",
+      "pressing": false
+    },
+    {
+      "id": "2026-11-26-cam-scally-spatial-demography",
+      "section": "top",
+      "title": "Demography and population genetics in ancient and historical landscapes",
+      "pi": "Aylwyn Scally",
+      "institution": "Genetics, University of Cambridge (BBSRC DTP, TRG27-GEN-AS1)",
+      "country": "UK",
+      "deadline": "2026-12-08",
+      "start": "2027-10-01",
+      "funding": "DTP: fees + £21,805 stipend; up to 30% international",
+      "eligibility": "eligible",
+      "eligibility_note": "High 2:1 Honours, no Master's needed (DTP rules)",
+      "fit": "Simulation and inference of migration and spatial demography from genealogies and IBD; matches the sharing spectrum and your aDNA work.",
+      "url": "https://bbsrcdtp.lifesci.cam.ac.uk/project-reference-trg27-gen-as1",
+      "pressing": false
+    },
+    {
+      "id": "2026-11-19-ista",
+      "section": "top",
+      "title": "ISTA PhD Program",
+      "pi": "Programme (rotations)",
+      "institution": "ISTA",
+      "country": "Austria",
+      "deadline": "2027-01-08",
+      "start": "2027-09-15",
+      "funding": "Salaried €3,053–3,673/month ×14, no tuition",
+      "eligibility": "eligible",
+      "eligibility_note": "Bachelor's and Master's students are eligible",
+      "fit": "Top theory environment taking Bachelor's-level applicants on full salary.",
+      "url": "https://phd.ista.ac.at/phd-application-admission/",
+      "pressing": false
+    },
+    {
+      "id": "2026-11-19-cam-jiggins-ibd",
+      "section": "top",
+      "title": "IBD demographic inference & connectivity in crop-pest moths",
+      "pi": "Chris Jiggins; Henry North",
+      "institution": "Zoology, University of Cambridge",
+      "country": "UK",
+      "deadline": "2026-12-08",
+      "start": "2027-10-01",
+      "funding": "Competitive, not guaranteed",
+      "eligibility": "unclear",
+      "eligibility_note": "Entry requirements not checked; PI permission needed",
+      "fit": "Dispersal/connectivity inference in spreading pests, close to the starling work.",
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blzopdzoo",
+      "pressing": false
+    },
+    {
+      "id": "2026-11-19-plon-feiner-demography",
+      "section": "top",
+      "title": "Demographic modelling of wall lizards inhabiting island archipelagos",
+      "pi": "Nathalie Feiner & Julien Dutheil (MPI); Tobias Uller (Lund)",
+      "institution": "IMPRS Evolutionary Biology, MPI Plön",
+      "country": "Germany",
+      "deadline": "2027-01-10",
+      "start": "2027-09-01",
+      "funding": "Funded throughout programme (amount not stated)",
+      "eligibility": "unclear",
+      "eligibility_note": "Max Planck's advert asks for a Master's (or Diploma) by the start date, so Honours alone probably won't do. Ask imprs@evolbio.mpg.de first.",
+      "fit": "Estimates Ne changes, divergence and historical gene flow vs fragmentation: the drift vs gene-flow problem behind the sharing spectrum.",
+      "url": "https://www.evolbio.mpg.de/3024391/open-projects",
+      "pressing": false
+    },
+    {
+      "id": "2026-11-26-uq-csiro-mouse-plagues",
+      "section": "broad",
+      "title": "Forecasting and managing mouse plagues in the Australian grainbelt (CSIRO iPhD)",
+      "pi": "Andries Potgieter (UQ); Matthew Rees (CSIRO)",
+      "institution": "University of Queensland + CSIRO Health & Biosecurity",
+      "country": "Australia",
+      "deadline": "2027-01-31",
+      "start": "",
+      "funding": "CSIRO iPhD: about $49,500/yr (2027) plus ~$13,300/yr project package",
+      "eligibility": "unclear",
+      "eligibility_note": "Domestic only (you qualify); Honours entry not stated",
+      "fit": "CSIRO biosecurity pest population modelling, but no genetics.",
+      "url": "https://research.csiro.au/iphd-opportunities/forecasting-and-managing-extreme-population-events-modelling-mouse-plagues-in-the-australian-grainbelt/",
+      "pressing": false
+    },
+    {
+      "id": "2026-12-03-uky-vancleve-theory",
+      "section": "broad",
+      "title": "Theory in evolution and ecology (social evolution, cooperation)",
+      "pi": "Jeremy Van Cleve",
+      "institution": "University of Kentucky",
+      "country": "USA",
+      "deadline": "2026-12-15",
+      "start": "Fall 2027",
+      "funding": "Teaching assistantship with stipend, tuition and insurance (from EvolDir summary, unverified)",
+      "eligibility": "unclear",
+      "eligibility_note": "Original advert not opened; US PhDs usually take Bachelor's. Email first.",
+      "fit": "Pure theory group on social behaviour, cooperation and popgen models: matches your Egernia kin-selection and game-theory ideas.",
+      "url": "https://vancleve.theoretical.bio/",
+      "pressing": false
+    },
+    {
+      "id": "2026-12-03-uea-grieshop-sex-adaptation",
+      "section": "broad",
+      "title": "The net effect of sex on adaptation",
+      "pi": "Karl Grieshop",
+      "institution": "University of East Anglia (ARIES DTP)",
+      "country": "UK",
+      "deadline": "2026-12-16",
+      "start": "1 Oct 2027",
+      "funding": "Fully funded: fees, £21,805 stipend; limited international places",
+      "eligibility": "eligible",
+      "eligibility_note": "Degree in biology, evolution, genetics or similar; no Master's mentioned",
+      "fit": "SLiM simulations plus comparative popgen across Drosophila: simulation-led theory with your toolset.",
+      "url": "https://aries-dtp.ac.uk/studentships/grieshop/",
+      "pressing": false
+    },
+    {
+      "id": "2026-11-19-plon-traulsen-games",
+      "section": "broad",
+      "title": "Stochastic evolutionary games in finite populations",
+      "pi": "Arne Traulsen",
+      "institution": "IMPRS Evolutionary Biology, MPI Plön",
+      "country": "Germany",
+      "deadline": "2027-01-10",
+      "start": "2027-09-01",
+      "funding": "Funded (amount not stated)",
+      "eligibility": "unclear",
+      "eligibility_note": "Max Planck's advert asks for a Master's (or Diploma) by the start date.",
+      "fit": "Pure stochastic finite-population theory.",
+      "url": "https://www.evolbio.mpg.de/3024391/open-projects",
+      "pressing": false
+    }
+  ],
+  "deadlines": [
+    {
+      "date": "2026-12-08",
+      "name": "Cambridge BBSRC DTP (incl. Scally project)",
+      "url": "https://bbsrcdtp.lifesci.cam.ac.uk/how-apply"
+    },
+    {
+      "date": "2026-12-15",
+      "name": "Van Cleve, Kentucky (unverified)",
+      "url": "https://vancleve.theoretical.bio/join"
+    },
+    {
+      "date": "2026-12-16",
+      "name": "ARIES DTP (Bergström, Haerty, Grieshop)",
+      "url": "https://aries-dtp.ac.uk/studentships/"
+    },
+    {
+      "date": "2027-01-06",
+      "name": "CENTA DTP",
+      "url": "https://centa.ac.uk/projects/"
+    },
+    {
+      "date": "2027-01-08",
+      "name": "ISTA PhD",
+      "url": "https://phd.ista.ac.at/phd-application-admission/"
+    },
+    {
+      "date": "2027-01-10",
+      "name": "MPI Plön IMPRS",
+      "url": "https://www.evolbio.mpg.de/3024391/open-projects"
+    },
+    {
+      "date": "2027-01-31",
+      "name": "UQ–CSIRO mouse-plague iPhD EOI",
+      "url": "https://research.csiro.au/iphd-opportunities/forecasting-and-managing-extreme-population-events-modelling-mouse-plagues-in-the-australian-grainbelt/"
+    }
+  ],
+  "digest": "scout/digest-2026-12-03.md"
 }
