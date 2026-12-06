@@ -2,7 +2,7 @@
   "version": 1,
   "generated": "2026-12-03",
   "week": "3 Dec 2026",
-  "summary": "Three new ARIES DTP projects (UEA red squirrel historical genomics is the strongest) close 16 Dec, plus a theory lab at Kentucky. Cambridge DTP closes 8 Dec. Plön now looks Master's-only.",
+  "summary": "Three new ARIES DTP projects (UEA red squirrel historical genomics is the strongest) close 16 Dec, plus a theory lab at Kentucky. Cambridge DTP closes 8 Dec. Plön IMPRS confirmed Honours is fine (10 Jan).",
   "items": [
     {
       "id": "2026-12-03-uea-bergstrom-red-squirrel",
@@ -94,8 +94,8 @@
       "deadline": "2027-01-10",
       "start": "2027-09-01",
       "funding": "Funded throughout programme (amount not stated)",
-      "eligibility": "unclear",
-      "eligibility_note": "Max Planck's advert asks for a Master's (or Diploma) by the start date, so Honours alone probably won't do. Ask imprs@evolbio.mpg.de first.",
+      "eligibility": "eligible",
+      "eligibility_note": "IMPRS confirmed to you directly (Dec 2026) that a 4-year First Class Honours is accepted without a Master's.",
       "fit": "Estimates Ne changes, divergence and historical gene flow vs fragmentation: the drift vs gene-flow problem behind the sharing spectrum.",
       "url": "https://www.evolbio.mpg.de/3024391/open-projects",
       "pressing": false
@@ -158,8 +158,8 @@
       "deadline": "2027-01-10",
       "start": "2027-09-01",
       "funding": "Funded (amount not stated)",
-      "eligibility": "unclear",
-      "eligibility_note": "Max Planck's advert asks for a Master's (or Diploma) by the start date.",
+      "eligibility": "eligible",
+      "eligibility_note": "IMPRS confirmed to you directly (Dec 2026) that a 4-year First Class Honours is accepted without a Master's.",
       "fit": "Pure stochastic finite-population theory.",
       "url": "https://www.evolbio.mpg.de/3024391/open-projects",
       "pressing": false
