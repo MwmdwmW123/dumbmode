@@ -1,9 +1,41 @@
 {
   "version": 1,
-  "generated": "2026-12-03",
-  "week": "3 Dec 2026",
-  "summary": "Three new ARIES DTP projects (UEA red squirrel historical genomics is the strongest) close 16 Dec, plus a theory lab at Kentucky. Cambridge DTP closes 8 Dec. Plön IMPRS confirmed Honours is fine (10 Jan).",
+  "generated": "2026-12-10",
+  "week": "10 Dec 2026",
+  "summary": "Two new IAPETUS projects (Galápagos tortoise genomics, cricket reintroduction) close 5 Jan, but international applicants must get supervisor sponsorship by 14 Dec. ARIES projects close 16 Dec. Plön IMPRS is eligible (10 Jan).",
   "items": [
+    {
+      "id": "2026-12-10-iapetus-galapagos-tortoises",
+      "section": "top",
+      "title": "Genetic health of Galápagos giant tortoises",
+      "pi": "Evelyn Jensen (Newcastle); Kathryn Elmer (Glasgow)",
+      "institution": "Newcastle University (IAPETUS2 DTP)",
+      "country": "UK",
+      "deadline": "2027-01-05",
+      "start": "Oct 2027",
+      "funding": "UKRI studentship: home-rate fees and full stipend; up to 30% international",
+      "eligibility": "unclear",
+      "eligibility_note": "International applicants need supervisor sponsorship, confirmed by 14 Dec: email Dr Jensen now. Fee-difference waiver set by Newcastle.",
+      "fit": "Whole and museum genomes for demographic history and genetic health, guiding translocations: demographic inference plus historical DNA.",
+      "url": "https://iapetus.ac.uk/studentships/understanding-the-genetic-health-of-galapagos-giant-tortoises/",
+      "pressing": true
+    },
+    {
+      "id": "2026-12-10-iapetus-field-cricket",
+      "section": "top",
+      "title": "Population health after a field cricket reintroduction in Cornwall",
+      "pi": "Jelle Boonekamp (Glasgow); Nathan Bailey (St Andrews)",
+      "institution": "University of Glasgow (IAPETUS2 DTP)",
+      "country": "UK",
+      "deadline": "2027-01-05",
+      "start": "Oct 2027",
+      "funding": "UKRI studentship: home-rate fees and full stipend; up to 30% international",
+      "eligibility": "unclear",
+      "eligibility_note": "Same IAPETUS sponsorship step: supervisors confirm international sponsorship by 14 Dec.",
+      "fit": "Inbreeding and selection in a population translocated from Spain: founder effects and bottlenecks, like your starling work.",
+      "url": "https://iapetus.ac.uk/studentships/using-functional-genomics-to-assess-population-health-after-a-local-reintroduction-of-the-field-cricket-in-cornwall-2/",
+      "pressing": false
+    },
     {
       "id": "2026-12-03-uea-bergstrom-red-squirrel",
       "section": "top",
@@ -18,7 +50,7 @@
       "eligibility_note": "Asks only for a first degree in biology, genetics or similar; no Master's mentioned",
       "fit": "Historical and modern genomes to test translocation \"genetic swamping\" and ancestry loss: founder effects and admixture in introduced populations, plus aDNA.",
       "url": "https://aries-dtp.ac.uk/studentships/bergstrom/",
-      "pressing": true
+      "pressing": false
     },
     {
       "id": "2026-12-03-ei-haerty-fisheries",
@@ -34,22 +66,6 @@
       "eligibility_note": "First degree in biology, population genetics, bioinformatics or similar; no Master's mentioned",
       "fit": "Population structure and demography of tuna and herring for fisheries management, with a government agency partner.",
       "url": "https://aries-dtp.ac.uk/studentships/haerty/",
-      "pressing": false
-    },
-    {
-      "id": "2026-11-26-cam-scally-spatial-demography",
-      "section": "top",
-      "title": "Demography and population genetics in ancient and historical landscapes",
-      "pi": "Aylwyn Scally",
-      "institution": "Genetics, University of Cambridge (BBSRC DTP, TRG27-GEN-AS1)",
-      "country": "UK",
-      "deadline": "2026-12-08",
-      "start": "2027-10-01",
-      "funding": "DTP: fees + £21,805 stipend; up to 30% international",
-      "eligibility": "eligible",
-      "eligibility_note": "High 2:1 Honours, no Master's needed (DTP rules)",
-      "fit": "Simulation and inference of migration and spatial demography from genealogies and IBD; matches the sharing spectrum and your aDNA work.",
-      "url": "https://bbsrcdtp.lifesci.cam.ac.uk/project-reference-trg27-gen-as1",
       "pressing": false
     },
     {
@@ -75,7 +91,7 @@
       "pi": "Chris Jiggins; Henry North",
       "institution": "Zoology, University of Cambridge",
       "country": "UK",
-      "deadline": "2026-12-08",
+      "deadline": "December 2026",
       "start": "2027-10-01",
       "funding": "Competitive, not guaranteed",
       "eligibility": "unclear",
@@ -167,9 +183,9 @@
   ],
   "deadlines": [
     {
-      "date": "2026-12-08",
-      "name": "Cambridge BBSRC DTP (incl. Scally project)",
-      "url": "https://bbsrcdtp.lifesci.cam.ac.uk/how-apply"
+      "date": "2026-12-14",
+      "name": "IAPETUS: supervisor sponsorship for international applicants",
+      "url": "https://iapetus.ac.uk/how-to-apply"
     },
     {
       "date": "2026-12-15",
@@ -182,9 +198,14 @@
       "url": "https://aries-dtp.ac.uk/studentships/"
     },
     {
+      "date": "2027-01-05",
+      "name": "IAPETUS DTP applications",
+      "url": "https://iapetus.ac.uk/how-to-apply"
+    },
+    {
       "date": "2027-01-06",
-      "name": "CENTA DTP",
-      "url": "https://centa.ac.uk/projects/"
+      "name": "Oxford ILESLA DPhil",
+      "url": "https://www.ilesla.ox.ac.uk/applying-and-funding"
     },
     {
       "date": "2027-01-08",
@@ -193,7 +214,7 @@
     },
     {
       "date": "2027-01-10",
-      "name": "MPI Plön IMPRS",
+      "name": "MPI Plön IMPRS (eligible)",
       "url": "https://www.evolbio.mpg.de/3024391/open-projects"
     },
     {
@@ -202,5 +223,5 @@
       "url": "https://research.csiro.au/iphd-opportunities/forecasting-and-managing-extreme-population-events-modelling-mouse-plagues-in-the-australian-grainbelt/"
     }
   ],
-  "digest": "scout/digest-2026-12-03.md"
+  "digest": "scout/digest-2026-12-10.md"
 }
