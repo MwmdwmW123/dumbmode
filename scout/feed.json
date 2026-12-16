@@ -1,9 +1,41 @@
 {
   "version": 1,
-  "generated": "2026-12-10",
-  "week": "10 Dec 2026",
-  "summary": "Two new IAPETUS projects (Galápagos tortoise genomics, cricket reintroduction) close 5 Jan, but international applicants must get supervisor sponsorship by 14 Dec. ARIES projects close 16 Dec. Plön IMPRS is eligible (10 Jan).",
+  "generated": "2026-12-17",
+  "week": "17 Dec 2026",
+  "summary": "New: Otago fish evolutionary genomics (3 places, Honours eligible, closes 11 Jan) and JCU shorebird modelling (Honours eligible, 31 Jan). UCL AI-Intervene popgen projects close 12 Jan. ARIES and the IAPETUS sponsorship step have closed.",
   "items": [
+    {
+      "id": "2026-12-17-otago-waters-fish-genomics",
+      "section": "top",
+      "title": "3 PhD scholarships in fish ecology, evolution and genomics",
+      "pi": "Jon Waters; Ludovic Dutoit; Maren Wellenreuther",
+      "institution": "University of Otago, Zoology",
+      "country": "New Zealand",
+      "deadline": "2027-01-11",
+      "start": "Early to mid 2027",
+      "funding": "Fully funded, NZ$35k/yr tax-free stipend (Marsden)",
+      "eligibility": "eligible",
+      "eligibility_note": "Advert asks for \"an Honours and/or Masters degree\": First Class Honours qualifies.",
+      "fit": "Dispersal, colonisation and founder effects in fishes with population-genomics methods (Dutoit). Three places.",
+      "url": "https://evoldir.net/django/posts/graduate-positions/1476-university-of-otagonz3-phd-scholarships-in-fish-ecology-evolution-and-genomics/",
+      "pressing": true
+    },
+    {
+      "id": "2026-12-17-ucl-reuter-fumagalli-dl",
+      "section": "top",
+      "title": "Deep learning to predict the adaptive potential of populations",
+      "pi": "Max Reuter (UCL); Matteo Fumagalli (QMUL); Jürg Bähler (Crick)",
+      "institution": "UCL (UKRI AI-Intervene)",
+      "country": "UK",
+      "deadline": "2027-01-12",
+      "start": "Not stated",
+      "funding": "Stipend and fees funded (UKRI AI-Intervene)",
+      "eligibility": "unclear",
+      "eligibility_note": "No degree requirement stated; international coverage not stated. Ask m.reuter@ucl.ac.uk.",
+      "fit": "Deep-learning population-genetic inference (Fumagalli) with fission-yeast experimental evolution.",
+      "url": "https://evoldir.net/django/posts/graduate-positions/1457-uclondonevolutionarygeneticsfissionyeast/",
+      "pressing": false
+    },
     {
       "id": "2026-12-10-iapetus-galapagos-tortoises",
       "section": "top",
@@ -15,10 +47,10 @@
       "start": "Oct 2027",
       "funding": "UKRI studentship: home-rate fees and full stipend; up to 30% international",
       "eligibility": "unclear",
-      "eligibility_note": "International applicants need supervisor sponsorship, confirmed by 14 Dec: email Dr Jensen now. Fee-difference waiver set by Newcastle.",
+      "eligibility_note": "International sponsorship step closed 14 Dec: treat as missed unless a supervisor already agreed to sponsor you. Applications close 5 Jan.",
       "fit": "Whole and museum genomes for demographic history and genetic health, guiding translocations: demographic inference plus historical DNA.",
       "url": "https://iapetus.ac.uk/studentships/understanding-the-genetic-health-of-galapagos-giant-tortoises/",
-      "pressing": true
+      "pressing": false
     },
     {
       "id": "2026-12-10-iapetus-field-cricket",
@@ -31,41 +63,9 @@
       "start": "Oct 2027",
       "funding": "UKRI studentship: home-rate fees and full stipend; up to 30% international",
       "eligibility": "unclear",
-      "eligibility_note": "Same IAPETUS sponsorship step: supervisors confirm international sponsorship by 14 Dec.",
+      "eligibility_note": "International sponsorship step closed 14 Dec: treat as missed unless a supervisor already agreed to sponsor you. Applications close 5 Jan.",
       "fit": "Inbreeding and selection in a population translocated from Spain: founder effects and bottlenecks, like your starling work.",
       "url": "https://iapetus.ac.uk/studentships/using-functional-genomics-to-assess-population-health-after-a-local-reintroduction-of-the-field-cricket-in-cornwall-2/",
-      "pressing": false
-    },
-    {
-      "id": "2026-12-03-uea-bergstrom-red-squirrel",
-      "section": "top",
-      "title": "Historical genomics of the declining red squirrel in Britain",
-      "pi": "Anders Bergström",
-      "institution": "University of East Anglia (ARIES DTP)",
-      "country": "UK",
-      "deadline": "2026-12-16",
-      "start": "1 Oct 2027",
-      "funding": "Fully funded: fees, £21,805 stipend, research grant; limited international places",
-      "eligibility": "eligible",
-      "eligibility_note": "Asks only for a first degree in biology, genetics or similar; no Master's mentioned",
-      "fit": "Historical and modern genomes to test translocation \"genetic swamping\" and ancestry loss: founder effects and admixture in introduced populations, plus aDNA.",
-      "url": "https://aries-dtp.ac.uk/studentships/bergstrom/",
-      "pressing": false
-    },
-    {
-      "id": "2026-12-03-ei-haerty-fisheries",
-      "section": "top",
-      "title": "Genetic diversity and population structure of wild fisheries species",
-      "pi": "Wilfried Haerty (with Cefas)",
-      "institution": "Earlham Institute (ARIES DTP, CASE with Cefas)",
-      "country": "UK",
-      "deadline": "2026-12-16",
-      "start": "1 Oct 2027",
-      "funding": "Fully funded: fees, £21,805 stipend; limited international places",
-      "eligibility": "eligible",
-      "eligibility_note": "First degree in biology, population genetics, bioinformatics or similar; no Master's mentioned",
-      "fit": "Population structure and demography of tuna and herring for fisheries management, with a government agency partner.",
-      "url": "https://aries-dtp.ac.uk/studentships/haerty/",
       "pressing": false
     },
     {
@@ -117,6 +117,38 @@
       "pressing": false
     },
     {
+      "id": "2026-12-17-jcu-vandepol-shorebirds",
+      "section": "broad",
+      "title": "Modelling cumulative human impacts on shorebird populations",
+      "pi": "Martijn van de Pol (JCU); Eelke Jongejans (Radboud)",
+      "institution": "James Cook University, Townsville, with Radboud University",
+      "country": "Australia / Netherlands",
+      "deadline": "2027-01-31",
+      "start": "Not stated",
+      "funding": "Fully funded plus top-up, AUD $37,500/yr tax-free, 3.5 years",
+      "eligibility": "eligible",
+      "eligibility_note": "\"Master's or Honours\" accepted, plus 6 months of independent research experience.",
+      "fit": "Mathematical demographic modelling in Australia with strong theory supervisors. No genetics.",
+      "url": "https://evoldir.net/django/posts/graduate-positions/1483-australianetherlandsfunded-phd-project-modelling-the-cumulative-impacts-of-human/",
+      "pressing": false
+    },
+    {
+      "id": "2026-12-17-ucl-murray-hgt",
+      "section": "broad",
+      "title": "When traits move: horizontal gene transfer and microbial adaptation",
+      "pi": "Gemma Murray; Hernán Burbano",
+      "institution": "UCL (UKRI AI-Intervene)",
+      "country": "UK",
+      "deadline": "2027-01-12",
+      "start": "Not stated",
+      "funding": "UKRI AI-Intervene funded",
+      "eligibility": "unclear",
+      "eligibility_note": "No degree requirement or international coverage stated. Ask gemma.gr.murray@ucl.ac.uk.",
+      "fit": "Evolutionary genomics and modelling of gene movement; welcomes mathematical applicants.",
+      "url": "https://evoldir.net/django/posts/graduate-positions/1458-uclondonphdhorizontalgenetransferandadaptation/",
+      "pressing": false
+    },
+    {
       "id": "2026-11-26-uq-csiro-mouse-plagues",
       "section": "broad",
       "title": "Forecasting and managing mouse plagues in the Australian grainbelt (CSIRO iPhD)",
@@ -130,38 +162,6 @@
       "eligibility_note": "Domestic only (you qualify); Honours entry not stated",
       "fit": "CSIRO biosecurity pest population modelling, but no genetics.",
       "url": "https://research.csiro.au/iphd-opportunities/forecasting-and-managing-extreme-population-events-modelling-mouse-plagues-in-the-australian-grainbelt/",
-      "pressing": false
-    },
-    {
-      "id": "2026-12-03-uky-vancleve-theory",
-      "section": "broad",
-      "title": "Theory in evolution and ecology (social evolution, cooperation)",
-      "pi": "Jeremy Van Cleve",
-      "institution": "University of Kentucky",
-      "country": "USA",
-      "deadline": "2026-12-15",
-      "start": "Fall 2027",
-      "funding": "Teaching assistantship with stipend, tuition and insurance (from EvolDir summary, unverified)",
-      "eligibility": "unclear",
-      "eligibility_note": "Original advert not opened; US PhDs usually take Bachelor's. Email first.",
-      "fit": "Pure theory group on social behaviour, cooperation and popgen models: matches your Egernia kin-selection and game-theory ideas.",
-      "url": "https://vancleve.theoretical.bio/",
-      "pressing": false
-    },
-    {
-      "id": "2026-12-03-uea-grieshop-sex-adaptation",
-      "section": "broad",
-      "title": "The net effect of sex on adaptation",
-      "pi": "Karl Grieshop",
-      "institution": "University of East Anglia (ARIES DTP)",
-      "country": "UK",
-      "deadline": "2026-12-16",
-      "start": "1 Oct 2027",
-      "funding": "Fully funded: fees, £21,805 stipend; limited international places",
-      "eligibility": "eligible",
-      "eligibility_note": "Degree in biology, evolution, genetics or similar; no Master's mentioned",
-      "fit": "SLiM simulations plus comparative popgen across Drosophila: simulation-led theory with your toolset.",
-      "url": "https://aries-dtp.ac.uk/studentships/grieshop/",
       "pressing": false
     },
     {
@@ -183,23 +183,8 @@
   ],
   "deadlines": [
     {
-      "date": "2026-12-14",
-      "name": "IAPETUS: supervisor sponsorship for international applicants",
-      "url": "https://iapetus.ac.uk/how-to-apply"
-    },
-    {
-      "date": "2026-12-15",
-      "name": "Van Cleve, Kentucky (unverified)",
-      "url": "https://vancleve.theoretical.bio/join"
-    },
-    {
-      "date": "2026-12-16",
-      "name": "ARIES DTP (Bergström, Haerty, Grieshop)",
-      "url": "https://aries-dtp.ac.uk/studentships/"
-    },
-    {
       "date": "2027-01-05",
-      "name": "IAPETUS DTP applications",
+      "name": "IAPETUS applications (sponsorship step passed)",
       "url": "https://iapetus.ac.uk/how-to-apply"
     },
     {
@@ -218,10 +203,25 @@
       "url": "https://www.evolbio.mpg.de/3024391/open-projects"
     },
     {
+      "date": "2027-01-11",
+      "name": "Otago fish genomics (eligible)",
+      "url": "https://evoldir.net/django/posts/graduate-positions/1476-university-of-otagonz3-phd-scholarships-in-fish-ecology-evolution-and-genomics/"
+    },
+    {
+      "date": "2027-01-12",
+      "name": "UCL AI-Intervene (Reuter, Murray)",
+      "url": "https://evoldir.net/django/posts/graduate-positions/1457-uclondonevolutionarygeneticsfissionyeast/"
+    },
+    {
+      "date": "2027-01-31",
+      "name": "JCU shorebird modelling (eligible)",
+      "url": "https://evoldir.net/django/posts/graduate-positions/1483-australianetherlandsfunded-phd-project-modelling-the-cumulative-impacts-of-human/"
+    },
+    {
       "date": "2027-01-31",
       "name": "UQ–CSIRO mouse-plague iPhD EOI",
       "url": "https://research.csiro.au/iphd-opportunities/forecasting-and-managing-extreme-population-events-modelling-mouse-plagues-in-the-australian-grainbelt/"
     }
   ],
-  "digest": "scout/digest-2026-12-10.md"
+  "digest": "scout/digest-2026-12-17.md"
 }
