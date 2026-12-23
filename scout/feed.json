@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated": "2026-12-17",
-  "week": "17 Dec 2026",
-  "summary": "New: Otago fish evolutionary genomics (3 places, Honours eligible, closes 11 Jan) and JCU shorebird modelling (Honours eligible, 31 Jan). UCL AI-Intervene popgen projects close 12 Jan. ARIES and the IAPETUS sponsorship step have closed.",
+  "generated": "2026-12-24",
+  "week": "24 Dec 2026",
+  "summary": "Quiet holiday week with no new eligible matches. Otago fish genomics (11 Jan) and Plön IMPRS (10 Jan) are the best open options; ISTA closes 8 Jan.",
   "items": [
     {
       "id": "2026-12-17-otago-waters-fish-genomics",
@@ -18,7 +18,7 @@
       "eligibility_note": "Advert asks for \"an Honours and/or Masters degree\": First Class Honours qualifies.",
       "fit": "Dispersal, colonisation and founder effects in fishes with population-genomics methods (Dutoit). Three places.",
       "url": "https://evoldir.net/django/posts/graduate-positions/1476-university-of-otagonz3-phd-scholarships-in-fish-ecology-evolution-and-genomics/",
-      "pressing": true
+      "pressing": false
     },
     {
       "id": "2026-12-17-ucl-reuter-fumagalli-dl",
@@ -95,7 +95,7 @@
       "start": "2027-10-01",
       "funding": "Competitive, not guaranteed",
       "eligibility": "unclear",
-      "eligibility_note": "Entry requirements not checked; PI permission needed",
+      "eligibility_note": "Entry requirements not checked; PI permission needed Due in December: probably closing now.",
       "fit": "Dispersal/connectivity inference in spreading pests, close to the starling work.",
       "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blzopdzoo",
       "pressing": false
@@ -223,5 +223,5 @@
       "url": "https://research.csiro.au/iphd-opportunities/forecasting-and-managing-extreme-population-events-modelling-mouse-plagues-in-the-australian-grainbelt/"
     }
   ],
-  "digest": "scout/digest-2026-12-17.md"
+  "digest": "scout/digest-2026-12-24.md"
 }
