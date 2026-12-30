@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated": "2026-12-24",
-  "week": "24 Dec 2026",
-  "summary": "Quiet holiday week with no new eligible matches. Otago fish genomics (11 Jan) and Plön IMPRS (10 Jan) are the best open options; ISTA closes 8 Jan.",
+  "generated": "2026-12-31",
+  "week": "31 Dec 2026",
+  "summary": "No new adverts over the holidays. Deadlines cluster soon: ISTA 8 Jan, Plön 10 Jan, Otago 11 Jan, UCL 12 Jan.",
   "items": [
     {
       "id": "2026-12-17-otago-waters-fish-genomics",
@@ -82,22 +82,6 @@
       "eligibility_note": "Bachelor's and Master's students are eligible",
       "fit": "Top theory environment taking Bachelor's-level applicants on full salary.",
       "url": "https://phd.ista.ac.at/phd-application-admission/",
-      "pressing": false
-    },
-    {
-      "id": "2026-11-19-cam-jiggins-ibd",
-      "section": "top",
-      "title": "IBD demographic inference & connectivity in crop-pest moths",
-      "pi": "Chris Jiggins; Henry North",
-      "institution": "Zoology, University of Cambridge",
-      "country": "UK",
-      "deadline": "December 2026",
-      "start": "2027-10-01",
-      "funding": "Competitive, not guaranteed",
-      "eligibility": "unclear",
-      "eligibility_note": "Entry requirements not checked; PI permission needed Due in December: probably closing now.",
-      "fit": "Dispersal/connectivity inference in spreading pests, close to the starling work.",
-      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blzopdzoo",
       "pressing": false
     },
     {
@@ -223,5 +207,5 @@
       "url": "https://research.csiro.au/iphd-opportunities/forecasting-and-managing-extreme-population-events-modelling-mouse-plagues-in-the-australian-grainbelt/"
     }
   ],
-  "digest": "scout/digest-2026-12-24.md"
+  "digest": "scout/digest-2026-12-31.md"
 }
